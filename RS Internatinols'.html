@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RS International - The Next Legacy in Technology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter Tight', sans-serif;
+            background: linear-gradient(180deg, #ffffff 0%, #fafafa 50%, #f5f5f5 100%);
+            color: #000000;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 1.5s ease;
+        }
+
+        #loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-text {
+            font-size: 3rem;
+            color: white;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        #cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.9), transparent);
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.15s ease;
+        }
+
+        #cursor.hover {
+            transform: scale(2.5);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="3.5" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.03"/></svg>');
+            pointer-events: none;
+            z-index: 1;
+            mix-blend-mode: overlay;
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            opacity: 0;
+            animation: heroFadeIn 2s ease 0.5s forwards;
+        }
+
+        @keyframes heroFadeIn {
+            to { opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 8rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #000000 0%, #2a2a2a 50%, #000000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            margin-bottom: 40px;
+            opacity: 0.85;
+            text-transform: uppercase;
+        }
+
+        .typewriter {
+            font-size: 1.4rem;
+            font-weight: 400;
+            font-style: italic;
+            opacity: 0.5;
+            min-height: 40px;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 60px;
+            font-size: 0.9rem;
+            opacity: 0.4;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        /* Bouncing Ball Canvas - Hidden */
+
+        .vision-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+            opacity: 0;
+        }
+
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtext {
+            font-size: 1.4rem;
+            line-height: 1.9;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .subheading {
+            font-size: 1.6rem;
+            font-style: italic;
+            opacity: 0.5;
+            margin-top: 50px;
+            font-weight: 300;
+        }
+
+        .divisions-wrapper {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 80px;
+            margin-top: 100px;
+            perspective: 2000px;
+        }
+
+        .division-card {
+            background: #000000;
+            padding: 100px 60px;
+            border-radius: 40px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .division-card::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 40px;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--card-glow) 0%, transparent 50%, var(--card-glow) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .division-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--card-glow) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .division-card:hover {
+            transform: translateY(-30px) scale(1.02);
+            box-shadow: 0 50px 120px rgba(0,0,0,0.25), 0 0 80px var(--card-glow);
+        }
+
+        .division-card:hover::before {
+            opacity: 1;
+        }
+
+        .division-card:hover::after {
+            opacity: 0.15;
+        }
+
+        .studio-card {
+            --card-glow: #FF69B4;
+        }
+
+        .one-card {
+            --card-glow: #FFD7B4;
+        }
+
+        .division-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+
+        .division-card p {
+            color: rgba(255,255,255,0.65);
+            font-size: 1.3rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 30px;
+        }
+
+        .division-cta {
+            display: inline-block;
+            padding: 14px 32px;
+            background: rgba(255,255,255,0.1);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-transform: uppercase;
+        }
+
+        .division-cta:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+        }
+
+        .timeline-section {
+            position: relative;
+            padding: 150px 0;
+        }
+
+        .timeline-container {
+            max-width: 900px;
+            margin: 80px auto;
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 90px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, rgba(255,215,180,0.3), rgba(255,105,180,0.3));
+        }
+
+        .milestone {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateX(-50px);
+            position: relative;
+        }
+
+        .milestone-year {
+            font-size: 2rem;
+            font-weight: 700;
+            min-width: 180px;
+            color: #FF69B4;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .milestone-point {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF69B4, #FFD7B4);
+            box-shadow: 0 0 20px rgba(255,105,180,0.5);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .milestone-point::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,105,180,0.4), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .milestone-point::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,105,180,0.3);
+            opacity: 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+        }
+
+        .milestone:hover .milestone-point {
+            transform: scale(1.5);
+            box-shadow: 0 0 40px rgba(255,105,180,0.9), 0 0 60px rgba(255,215,180,0.6);
+        }
+
+        .milestone:hover .milestone-point::before {
+            opacity: 1;
+        }
+
+        .milestone:hover .milestone-point::after {
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        .milestone-content {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+            flex: 1;
+            font-size: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 100px;
+        }
+
+        .comparison-tile {
+            background: #000000;
+            color: white;
+            padding: 60px 45px;
+            border-radius: 30px;
+            font-size: 1.25rem;
+            line-height: 1.8;
+            transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+        }
+
+        .comparison-tile::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, 
+                rgba(255,105,180,0.15), 
+                rgba(255,215,180,0.15),
+                rgba(135,206,250,0.15));
+            opacity: 0;
+            transition: opacity 0.7s ease;
+        }
+
+        .comparison-tile:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 35px 100px rgba(0,0,0,0.25);
+        }
+
+        .comparison-tile:hover::before {
+            opacity: 1;
+        }
+
+        .cta-wrapper {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            margin-top: 100px;
+            perspective: 2000px;
+        }
+
+        .cta-card {
+            background: #000000;
+            padding: 80px 50px;
+            border-radius: 40px;
+            text-align: center;
+            position: relative;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+            overflow: hidden;
+            opacity: 0;
+        }
+
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 40px;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--cta-color), transparent, var(--cta-color));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.5;
+            transition: opacity 0.8s ease;
+        }
+
+        .cta-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--cta-color), transparent);
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .cta-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.3), 0 0 60px var(--cta-color);
+        }
+
+        .cta-card:hover::before {
+            opacity: 1;
+        }
+
+        .cta-card:hover::after {
+            opacity: 0.2;
+        }
+
+        .vendors { --cta-color: rgba(255,105,180,0.7); }
+        .investors { --cta-color: rgba(255,215,180,0.7); }
+        .partners { --cta-color: rgba(255,180,200,0.7); }
+
+        .cta-card h3 {
+            font-family: 'Outfit', sans-serif;
+            color: white;
+            font-size: 2.8rem;
+            margin-bottom: 35px;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-card p {
+            color: rgba(255,255,255,0.75);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #0a0a0a);
+            color: white;
+            padding: 100px 0 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FFD7B4, transparent);
+            box-shadow: 0 0 20px #FFD7B4;
+            animation: footerPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes footerPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 80px;
+            margin-bottom: 80px;
+        }
+
+        .footer-column h4 {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: #FFD7B4;
+            font-weight: 700;
+        }
+
+        .footer-column p, .footer-column a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            font-size: 1.05rem;
+        }
+
+        .footer-column a:hover {
+            color: #FFD7B4;
+            transform: translateX(5px);
+        }
+
+        .subfooter {
+            text-align: center;
+            padding-top: 50px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.4);
+            font-size: 1rem;
+        }
+
+        /* Floating bottom nav – glassy & alive */
+        .floating-nav {
+          position: fixed;
+          left: 50%;
+          transform: translateX(-50%);
+          bottom: 32px;
+          z-index: 99999;
+          display: flex;
+          gap: 12px;
+          padding: 12px 16px;
+          background: rgba(0,0,0,0.75);
+          border-radius: 50px;
+          backdrop-filter: blur(20px) saturate(1.2);
+          border: 1px solid rgba(255,255,255,0.12);
+          box-shadow: 0 16px 50px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05) inset, 0 2px 40px rgba(255,215,180,0.1);
+          animation: navFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes navFloat {
+          0%, 100% { transform: translateX(-50%) translateY(0); }
+          50% { transform: translateX(-50%) translateY(-4px); }
+        }
+
+        .floating-nav .nav-item {
+          background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+          color: rgba(255,255,255,0.9);
+          border: none;
+          padding: 14px 24px;
+          border-radius: 30px;
+          cursor: pointer;
+          font-weight: 700;
+          font-size: 0.95rem;
+          letter-spacing: 0.03em;
+          font-family: 'Outfit', sans-serif;
+          transition: all 0.3s cubic-bezier(.2,.9,.26,1);
+          position: relative;
+          overflow: hidden;
+        }
+
+        .floating-nav .nav-item::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(135deg, rgba(255,215,180,0.1), rgba(255,105,180,0.1));
+          opacity: 0;
+          transition: opacity 0.3s ease;
+        }
+
+        .floating-nav .nav-item:hover {
+          transform: translateY(-4px) scale(1.03);
+          color: #fff;
+          background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+          box-shadow: 0 10px 35px rgba(0,0,0,0.5), 0 0 25px rgba(255,215,180,0.15);
+        }
+
+        .floating-nav .nav-item:hover::before {
+          opacity: 1;
+        }
+
+        .floating-nav .nav-item:active {
+          transform: translateY(-2px) scale(1.01);
+        }
+
+        @media (max-width: 1200px) {
+            h1 { font-size: 6rem; }
+            h2 { font-size: 4rem; }
+            .divisions-wrapper, .cta-wrapper { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 4rem; }
+            h2 { font-size: 3rem; }
+            .container { padding: 0 20px; }
+            .section { padding: 80px 0; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .floating-nav {
+                gap: 8px;
+                padding: 10px 12px;
+                bottom: 20px;
+            }
+            .floating-nav .nav-item {
+                padding: 12px 18px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loader">
+        <div class="loader-text">RSI</div>
+    </div>
+
+    <div id="cursor"></div>
+
+    <section id="hero">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-content">
+            <h1>RS International</h1>
+            <p class="subtitle">The Next Legacy in Technology</p>
+            <p class="typewriter" id="typewriter"></p>
+        </div>
+        <div class="scroll-hint">Scroll to Explore</div>
+    </section>
+
+    <section class="section" id="vision-section">
+        <div class="container">
+            <div class="vision-content section-content">
+                <h2>Vision Beyond Innovation</h2>
+                <p class="subtext">
+                    To become Pakistan's first legacy technology brand standing beside Apple, Google, and Amazon.
+                    We believe this decade belongs to those who don't chase trends, they set them.
+                </p>
+                <p class="subheading">Our destiny is written, so is yours.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container section-content">
+            <h2 style="text-align: center; margin-bottom: 60px;">Our Divisions</h2>
+            <div class="divisions-wrapper">
+                <div class="division-card studio-card" data-link="studio.rsinternational.net">
+                    <h3>RSI Studio</h3>
+                    <p>Modern. Artistic. Global.</p>
+                    <a href="studio.rsinternational.net" target="_blank" class="division-cta">Explore</a>
+                </div>
+                <div class="division-card one-card" data-link="one.rsinternational.net">
+                    <h3>RSI ONE</h3>
+                    <p>Flagship Software Boutique</p>
+                    <a href="one.rsinternational.net" target="_blank" class="division-cta">Explore</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section timeline-section" style="background: linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%);">
+        <div class="container">
+            <h2 style="text-align: center;">A Decade of Design & Disruption</h2>
+            <div class="timeline-container">
+                <div class="milestone">
+                    <div class="milestone-year">
+                        <span class="milestone-point"></span>
+                        2025
+                    </div>
+                    <div class="milestone-content">
+                        RSI Studio & RSI ONE foundation
+                    </div>
+                </div>
+                <div class="milestone">
+                    <div class="milestone-year">
+                        <span class="milestone-point"></span>
+                        2026
+                    </div>
+                    <div class="milestone-content">
+                        RSI ONE MVP launch AI-based aviation & yacht maintenance + spending management
+                    </div>
+                </div>
+                <div class="milestone">
+                    <div class="milestone-year">
+                        <span class="milestone-point"></span>
+                        2027
+                    </div>
+                    <div class="milestone-content">
+                        RSI Studio scale-up; foundation of ALLAI, Pakistan's first digital product marketplace
+                    </div>
+                </div>
+                <div class="milestone">
+                    <div class="milestone-year">
+                        <span class="milestone-point"></span>
+                        2028
+                    </div>
+                    <div class="milestone-content">
+                        ALLAI Launch expanding international network
+                    </div>
+                </div>
+                <div class="milestone">
+                    <div class="milestone-year">
+                        <span class="milestone-point"></span>
+                        2030–2035
+                    </div>
+                    <div class="milestone-content">
+                        Expansion into 6 subsidiaries (energy, management, social ecosystems)
+                    </div>
+                </div>
+            </div>
+            <p class="subheading" style="text-align: center;">We have the next decade mapped but some revolutions are better seen, not told.</p>
+        </div>
+    </section>
+
+    <section class="section" style="background: linear-gradient(180deg, #ffffff 0%, #fff8f0 100%);">
+        <div class="container">
+            <div class="vision-content section-content">
+                <h2>2036 Vision</h2>
+                <p class="subtext">
+                    By 2036, RSI aims to become a $100M+ global powerhouse with six autonomous divisions across industries from renewable energy to enterprise AI ecosystems.
+                </p>
+                <p class="subheading">Legacy isn't inherited. It's engineered.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container section-content">
+            <h2 style="text-align: center;">RSI vs Other Startups</h2>
+            <div class="comparison-grid">
+                <div class="comparison-tile">
+                    Unlike startups that look 100× profitable on spreadsheets RSI uses math, not magic.
+                </div>
+                <div class="comparison-tile">
+                    We build in markets others ignore, solving problems no one wants to notice.
+                </div>
+                <div class="comparison-tile">
+                    Our MVPs take longer because they launch as brands, not beta tests.
+                </div>
+                <div class="comparison-tile">
+                    We push board members into the spotlight, media builds trust.
+                </div>
+                <div class="comparison-tile">
+                    RSI's path to greatness has thousands of routes and just as many risks.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container section-content">
+            <h2 style="text-align: center;">Join the Journey</h2>
+            <div class="cta-wrapper">
+                <div class="cta-card vendors">
+                    <h3>Vendors</h3>
+                    <p>RSI Studio offers white-label creative & development services to elite international agencies. One exclusive partner per region: no competition, only collaboration.</p>
+                </div>
+                <div class="cta-card investors">
+                    <h3>Investors</h3>
+                    <p>RSI invites visionary investors with real business experience to join our board and invest in technology that defines the decade.</p>
+                </div>
+                <div class="cta-card partners">
+                    <h3>Partners</h3>
+                    <p>RSI ONE seeks strategic partners to co-launch AI-driven aviation & yacht management suites redefining enterprise precision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <p>📧 team@rsinternational.net</p>
+                    <p>📞 +1 (437) 994-5030</p>
+                    <a href="https://linkedin.com" target="_blank">🔗 LinkedIn</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Locations</h4>
+                    <p>🇨🇦 Toronto, Ontario</p>
+                    <p>🇵🇰 Sargodha, Punjab</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Links</h4>
+                    <a href="http://studio.rsinternational.net/">RSI Studio</a>
+                    <a href="http://one.rsinternational.net/">RSI ONE</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Privacy</a>
+                    <a href="http://vendors.rsinternational.net/">Vendor</a>
+                    <a href="http://partners.rsinternational.net/">Partnership</a>
+                    <a href="http://investors.rsinternational.net/">Investor</a>
+                </div>
+            </div>
+            <div class="subfooter">
+                <p>© 2025 Rao Sons International</p>
+            </div>
+        </div>
+    </footer>
+
+    <nav class="floating-nav" id="floatingNav" aria-label="Main bottom nav">
+      <button class="nav-item" data-target="studio">RSI Studio</button>
+      <button class="nav-item" data-target="one">RSI ONE</button>
+      <button class="nav-item" data-target="talk">Talk with CEO</button>
+    </nav>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // ====== Premium Canvas Cursor + Trail ======
+        const cursorEl = document.getElementById('cursor');
+        const trailCanvas = document.createElement('canvas');
+        trailCanvas.style.position = 'fixed';
+        trailCanvas.style.top = '0';
+        trailCanvas.style.left = '0';
+        trailCanvas.style.pointerEvents = 'none';
+        trailCanvas.style.zIndex = '9998';
+        document.body.appendChild(trailCanvas);
+        const tCtx = trailCanvas.getContext('2d');
+
+        function resizeTrail() {
+            trailCanvas.width = window.innerWidth;
+            trailCanvas.height = window.innerHeight;
+        }
+        resizeTrail();
+        window.addEventListener('resize', resizeTrail);
+
+        const particles = [];
+        const maxP = 28;
+        let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+        let vx = 0, vy = 0;
+        let hoverScale = 1;
+
+        document.addEventListener('mousemove', (e) => {
+            mx = e.clientX;
+            my = e.clientY;
+            particles.push({
+                x: mx,
+                y: my,
+                vx: (Math.random() - 0.5) * 0.8,
+                vy: (Math.random() - 0.5) * 0.8,
+                life: 60 + Math.random() * 30,
+                size: 6 + Math.random() * 8,
+                hue: 200 + Math.random() * 60
+            });
+            if (particles.length > maxP) particles.splice(0, particles.length - maxP);
+        });
+
+        document.querySelectorAll('a, button, .division-card, .comparison-tile, .cta-card').forEach(el => {
+            el.addEventListener('mouseenter', () => hoverScale = 2.6);
+            el.addEventListener('mouseleave', () => hoverScale = 1);
+        });
+
+        function drawTrail() {
+            requestAnimationFrame(drawTrail);
+            vx += (mx - vx) * 0.18;
+            vy += (my - vy) * 0.18;
+            cursorEl.style.transform = `translate(${vx - 10}px, ${vy - 10}px) scale(${hoverScale})`;
+            tCtx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+            const grad = tCtx.createRadialGradient(vx, vy, 0, vx, vy, 70 * hoverScale);
+            grad.addColorStop(0, 'rgba(255,215,180,0.18)');
+            grad.addColorStop(0.4, 'rgba(255,105,180,0.10)');
+            grad.addColorStop(1, 'rgba(135,206,250,0)');
+            tCtx.fillStyle = grad;
+            tCtx.beginPath();
+            tCtx.arc(vx, vy, 70 * hoverScale, 0, Math.PI * 2);
+            tCtx.fill();
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx + (vx - p.x) * 0.02;
+                p.y += p.vy + (vy - p.y) * 0.02;
+                p.life--;
+                const alpha = Math.max(0, p.life / 90);
+                tCtx.beginPath();
+                tCtx.fillStyle = `rgba(255,${200 - (p.hue%100)},${150 + (p.hue%100)},${0.35 * alpha})`;
+                tCtx.arc(p.x, p.y, p.size * (0.6 + (1 - alpha) * 0.6), 0, Math.PI * 2);
+                tCtx.fill();
+                if (p.life <= 0) particles.splice(i, 1);
+            }
+        }
+        drawTrail();
+
+        // Typewriter
+        const text = "Our destiny is written, so is yours.";
+        let i = 0;
+        function type() {
+            if (i < text.length) {
+                document.getElementById('typewriter').textContent += text.charAt(i);
+                i++;
+                setTimeout(type, 60);
+            }
+        }
+        setTimeout(type, 2000);
+
+        // Three.js Hero Scene
+        const heroScene = new THREE.Scene();
+        const heroCamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const heroRenderer = new THREE.WebGLRenderer({ 
+            canvas: document.getElementById('hero-canvas'), 
+            alpha: true,
+            antialias: true 
+        });
+        heroRenderer.setSize(window.innerWidth, window.innerHeight);
+        heroCamera.position.z = 8;
+
+        const orbGeometry = new THREE.SphereGeometry(2, 64, 64);
+        const orbMaterial = new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            metalness: 0.2,
+            roughness: 0.1,
+            transparent: true,
+            opacity: 0.5
+        });
+        const orb = new THREE.Mesh(orbGeometry, orbMaterial);
+        heroScene.add(orb);
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 1000;
+        const positions = new Float32Array(particlesCount * 3);
+        
+        for(let j = 0; j < particlesCount * 3; j++) {
+            positions[j] = (Math.random() - 0.5) * 50;
+        }
+        
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const particlesMaterial = new THREE.PointsMaterial({
+            color: 0xffd7b4,
+            size: 0.05,
+            transparent: true,
+            opacity: 0.6
+        });
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        heroScene.add(particlesMesh);
+
+        const heroLight = new THREE.PointLight(0xffd7b4, 2);
+        heroLight.position.set(5, 5, 5);
+        heroScene.add(heroLight);
+
+        const heroAmbient = new THREE.AmbientLight(0xffffff, 0.5);
+        heroScene.add(heroAmbient);
+
+        function animateHero() {
+            requestAnimationFrame(animateHero);
+            orb.rotation.x += 0.002;
+            orb.rotation.y += 0.003;
+            particlesMesh.rotation.y += 0.0005;
+            heroRenderer.render(heroScene, heroCamera);
+        }
+        animateHero();
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.to(heroCamera.position, {
+            z: 15,
+            scrollTrigger: {
+                trigger: '#hero',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 1
+            }
+        });
+
+        gsap.to('.vision-content', {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            scrollTrigger: {
+                trigger: '#vision-section',
+                start: 'top 70%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        gsap.utils.toArray('.milestone').forEach((milestone, idx) => {
+            gsap.to(milestone, {
+                opacity: 1,
+                x: 0,
+                duration: 0.8,
+                scrollTrigger: {
+                    trigger: milestone,
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        gsap.utils.toArray('.comparison-tile').forEach((tile, idx) => {
+            gsap.to(tile, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                delay: idx * 0.15,
+                scrollTrigger: {
+                    trigger: tile,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        gsap.utils.toArray('.cta-card').forEach((card, idx) => {
+            gsap.to(card, {
+                opacity: 1,
+                scale: 1,
+                duration: 1,
+                delay: idx * 0.2,
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // Division cards mouse tilt
+        const divisionCards = document.querySelectorAll('.division-card');
+        divisionCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `translateY(-30px) scale(1.02) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+
+            card.addEventListener('click', () => {
+                const link = card.getAttribute('data-link');
+                if (link) window.open(link, '_blank');
+            });
+        });
+
+        // Comparison tiles mouse tilt
+        const comparisonTiles = document.querySelectorAll('.comparison-tile');
+        comparisonTiles.forEach(tile => {
+            tile.addEventListener('mousemove', (e) => {
+                const rect = tile.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 15;
+                const rotateY = (centerX - x) / 15;
+                
+                tile.style.transform = `translateY(-15px) scale(1.03) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            tile.addEventListener('mouseleave', () => {
+                tile.style.transform = '';
+            });
+        });
+
+        // CTA cards mouse tilt
+        const ctaCards = document.querySelectorAll('.cta-card');
+        ctaCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `translateY(-20px) scale(1.05) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // Responsive resize
+        window.addEventListener('resize', () => {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            
+            heroCamera.aspect = width / height;
+            heroCamera.updateProjectionMatrix();
+            heroRenderer.setSize(width, height);
+        });
+
+        // Parallax effect
+        let scrollY = 0;
+        window.addEventListener('scroll', () => {
+            scrollY = window.scrollY;
+        });
+
+        function parallaxLoop() {
+            if (orb) {
+                orb.position.y = scrollY * 0.001;
+            }
+            if (particlesMesh) {
+                particlesMesh.rotation.x = scrollY * 0.0002;
+            }
+            requestAnimationFrame(parallaxLoop);
+        }
+        parallaxLoop();
+
+        // Floating bottom nav interactions
+        const floatingNav = document.getElementById('floatingNav');
+        floatingNav.addEventListener('click', (e) => {
+          const btn = e.target.closest('.nav-item');
+          if (!btn) return;
+          const t = btn.dataset.target;
+          if (t === 'studio') window.open('http://studio.rsinternational.net', '_blank');
+          if (t === 'one') window.open('http://one.rsinternational.net/', '_blank');
+          if (t === 'talk') {
+            window.location.href = 'https://calendly.com/inquireareez/45';
+          }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Esteemed Clients | RSI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Norwester';
+  src: url('https://fonts.cdnfonts.com/s/14965/norwester.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tschichold';
+  src: url('https://fonts.cdnfonts.com/s/93805/BNExuberantATPTschichold.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --jet-black: #000000;
+  --olive-black: #0d0d0d;
+  --beige: #f5f5dc;
+  --champagne: #f7e7ce;
+  --gold: #d4af37;
+  --font-primary: 'Norwester', sans-serif;
+  --font-hero: 'Tschichold', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {margin: 0; padding: 0; box-sizing: border-box; cursor: none;}
+body, html {
+  background: var(--jet-black); 
+  color: var(--champagne); 
+  font-family: var(--font-body); 
+  overflow-x: hidden; 
+  scroll-behavior: smooth;
+}
+
+/* Custom Cursor */
+#custom-cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--beige);
+  pointer-events: none;
+  z-index: 10001;
+  transition: transform 0.15s ease, opacity 0.3s ease;
+  opacity: 0;
+  mix-blend-mode: difference;
+}
+
+#cursor-ring {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transition: transform 0.2s ease, width 0.3s ease, height 0.3s ease;
+  opacity: 0;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+body:hover #custom-cursor,
+body:hover #cursor-ring {
+  opacity: 1;
+}
+
+/* Floating Orbs */
+.bg-orbs {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; overflow: hidden;
+}
+.orb {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,245,220,0.12), transparent);
+  animation: floatOrb linear infinite; opacity: 0;
+}
+@keyframes floatOrb {
+  0% {transform: translateY(100vh) scale(0); opacity: 0;}
+  10% {opacity: 0.5;}
+  90% {opacity: 0.5;}
+  100% {transform: translateY(-10vh) translateX(100px) scale(1); opacity: 0;}
+}
+
+/* Navigation */
+nav {
+  position: fixed; top: 30px; left: 50%; transform: translateX(-50%);
+  z-index: 1000; width: 92%; max-width: 1300px;
+  transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  animation: navFloat 4s ease-in-out infinite;
+}
+@keyframes navFloat {
+  0%, 100% {transform: translateX(-50%) translateY(0);}
+  50% {transform: translateX(-50%) translateY(-8px);}
+}
+.nav-content {
+  background: rgba(0,0,0,0.7); 
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(245,245,220,0.15);
+  border-radius: 35px;
+  padding: 1rem 2.5rem; 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+  box-shadow: 0 0 25px rgba(245,245,220,0.2), 0 8px 32px rgba(0,0,0,0.3);
+  transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+nav:hover .nav-content {
+  box-shadow: 0 0 40px rgba(245,245,220,0.35), 0 12px 40px rgba(0,0,0,0.4);
+  transform: scale(1.02);
+  border-color: rgba(245,245,220,0.25);
+}
+.logo-text {
+  font-family: var(--font-hero); 
+  color: var(--beige);
+  font-size: 1.8rem; 
+  letter-spacing: 6px; 
+  cursor: pointer;
+  position: relative;
+  padding-bottom: 5px;
+  transition: all 0.3s ease;
+}
+.logo-text::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: translateX(-50%);
+  transition: width 0.4s ease;
+  box-shadow: 0 0 10px var(--gold);
+}
+.logo-text:hover::after {
+  width: 100%;
+  animation: goldGlow 1.5s ease-in-out infinite;
+}
+@keyframes goldGlow {
+  0%, 100% {opacity: 1; box-shadow: 0 0 10px var(--gold);}
+  50% {opacity: 0.7; box-shadow: 0 0 20px var(--gold);}
+}
+.nav-links {
+  list-style: none; 
+  display: flex; 
+  gap: 2.5rem; 
+  align-items: center;
+}
+.nav-links a {
+  color: var(--beige); 
+  text-decoration: none; 
+  font-weight: 600;
+  font-size: 0.95rem; 
+  font-family: var(--font-primary);
+  letter-spacing: 1px;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.nav-links a:hover {
+  color: var(--jet-black);
+  background: var(--beige);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(245,245,220,0.3);
+}
+.nav-button {
+  background: var(--champagne); 
+  color: var(--jet-black);
+  padding: 0.7rem 1.8rem; 
+  border-radius: 12px; 
+  text-decoration: none;
+  font-family: var(--font-primary); 
+  font-weight: 600; 
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.nav-button:hover {
+  background: var(--beige); 
+  box-shadow: 0 6px 25px rgba(245,245,220,0.5);
+  transform: scale(1.05);
+}
+.menu-icon {
+  display: none; 
+  color: var(--beige); 
+  font-size: 1.8rem; 
+  cursor: pointer;
+}
+
+/* Extended Menu */
+.extended-menu {
+  position: fixed; 
+  top: 50%;
+  right: -220px; 
+  width: 200px;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.75); 
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(245,245,220,0.15);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+  transition: right 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  display: flex; 
+  flex-direction: column; 
+  padding: 2rem 1rem;
+  z-index: 999;
+}
+.extended-menu.active {right: 20px;}
+.extended-menu a {
+  color: var(--beige); 
+  text-decoration: none; 
+  font-size: 0.9rem;
+  margin-bottom: 1.2rem; 
+  padding: 0.6rem 1rem; 
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  letter-spacing: 1px;
+  opacity: 0;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.extended-menu.active a {
+  opacity: 1;
+  animation: fadeInMenuItemRight 0.5s forwards;
+}
+.extended-menu a:nth-child(1) {animation-delay: 0.05s;}
+.extended-menu a:nth-child(2) {animation-delay: 0.1s;}
+.extended-menu a:nth-child(3) {animation-delay: 0.15s;}
+.extended-menu a:nth-child(4) {animation-delay: 0.2s;}
+.extended-menu a:nth-child(5) {animation-delay: 0.25s;}
+@keyframes fadeInMenuItemRight {
+  from {opacity: 0; transform: translateX(20px);}
+  to {opacity: 1; transform: translateX(0);}
+}
+.extended-menu a:hover {
+  color: var(--jet-black); 
+  background: var(--beige);
+  box-shadow: 0 3px 15px rgba(245,245,220,0.3);
+}
+.extended-menu a.active-page {
+  background: rgba(212,175,55,0.15);
+  border: 1px solid rgba(212,175,55,0.3);
+  color: var(--gold);
+  box-shadow: 0 0 20px rgba(255,215,0,0.4);
+}
+
+/* Hero Section with Moving Aesthetics */
+.hero-clients {
+  position: relative; 
+  width: 100%; 
+  height: 100vh; 
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+.moving-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+  animation: slowPan 30s ease-in-out infinite;
+}
+.moving-image.active {opacity: 0.4;}
+.moving-image:nth-child(1) {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><rect fill="%230d0d0d"/><path d="M800 400 L1000 380 L1100 420 L950 440 Z" fill="%23f5f5dc" opacity="0.3"/><ellipse cx="900" cy="450" rx="150" ry="30" fill="%23f7e7ce" opacity="0.2"/></svg>');
+}
+.moving-image:nth-child(2) {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><rect fill="%230d0d0d"/><path d="M600 500 L800 520 L900 500 L950 520 L850 600 L700 580 Z" fill="%23f5f5dc" opacity="0.3"/><path d="M750 450 L760 420 L750 390" stroke="%23f7e7ce" stroke-width="2" opacity="0.4"/></svg>');
+  animation-delay: -15s;
+}
+@keyframes slowPan {
+  0% {transform: scale(1.1) translateX(0);}
+  50% {transform: scale(1.15) translateX(-50px);}
+  100% {transform: scale(1.1) translateX(0);}
+}
+.hero-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(13,13,13,0.8) 100%);
+  z-index: 1;
+}
+.hero-content {
+  position: relative; 
+  z-index: 2; 
+  text-align: center;
+  opacity: 0;
+  animation: heroFadeIn 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: 0.3s;
+}
+@keyframes heroFadeIn {
+  from {opacity: 0; transform: translateY(60px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+.hero-content h1 {
+  font-family: var(--font-hero); 
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: var(--beige);
+  letter-spacing: 8px;
+  margin-bottom: 2rem;
+  position: relative;
+  padding-bottom: 15px;
+}
+.hero-content h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: translateX(-50%);
+  transition: width 0.4s ease;
+  box-shadow: 0 0 15px var(--gold), 0 0 30px rgba(212,175,55,0.5);
+}
+.hero-content h1:hover::after {
+  width: 60%;
+  animation: heroGoldGlow 1.5s ease-in-out infinite;
+}
+@keyframes heroGoldGlow {
+  0%, 100% {opacity: 1; box-shadow: 0 0 15px var(--gold), 0 0 30px rgba(212,175,55,0.5);}
+  50% {opacity: 0.7; box-shadow: 0 0 25px var(--gold), 0 0 50px rgba(212,175,55,0.7);}
+}
+.hero-content p {
+  font-family: var(--font-primary);
+  font-size: clamp(1rem, 2vw, 1.8rem);
+  color: var(--champagne);
+  letter-spacing: 2px;
+}
+/* video styling */
+.case-image video {
+  /* animation: floatIcon 4s ease-in-out infinite; */
+  opacity: 0.8;
+}
+
+/* Qualified Section */
+.qualified {
+  background: #000;
+  padding: 0;
+  color: #f7e7ce;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qualified-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 5%;
+}
+.qualified h2 {
+  font-family: var(--font-hero);
+  font-size: 3.5rem;
+  margin-bottom: 2rem;
+  color: #f5f5dc;
+  text-shadow: 0 0 15px rgba(245,245,220,0.3);
+}
+.qualified p {
+  max-width: 900px;
+  margin: 0 auto 1.8rem auto;
+  line-height: 1.9;
+  font-size: 1.1rem;
+  color: #f7e7ce;
+  letter-spacing: 0.8px;
+}
+
+/* Case Study Section */
+.case-study-section {
+  position: relative;
+  padding: 12rem 5%;
+  background: var(--olive-black);
+  overflow: hidden;
+}
+#bg3d-case {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0.5;
+}
+.case-study-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.section-title {
+  font-family: var(--font-hero);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  color: var(--beige);
+  text-align: center;
+  letter-spacing: 5px;
+  margin-bottom: 6rem;
+}
+.case-study-card {
+  background: rgba(245,245,220,0.04);
+  border: 1px solid rgba(245,245,220,0.12);
+  border-radius: 30px;
+  padding: 0;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+  cursor: pointer;
+  max-width: 900px;
+  margin: 0 auto 8rem;
+  opacity: 0;
+  transform: translateY(60px);
+}
+.case-study-card.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.case-study-card:hover {
+  transform: translateY(-20px) rotateX(2deg);
+  box-shadow: 0 25px 60px rgba(245,245,220,0.25);
+  border-color: rgba(245,245,220,0.3);
+}
+.case-image {
+  width: 100%;
+  height: 400px;
+  background: linear-gradient(135deg, rgba(245,245,220,0.1), rgba(212,175,55,0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.case-image svg {
+  width: 200px;
+  height: 200px;
+  opacity: 0.6;
+  animation: floatIcon 4s ease-in-out infinite;
+}
+@keyframes floatIcon {
+  0%, 100% {transform: translateY(0) rotate(0deg);}
+  50% {transform: translateY(-20px) rotate(5deg);}
+}
+.case-info {
+  padding: 3rem;
+}
+.case-header {
+  margin-bottom: 2rem;
+}
+.case-client-name {
+  font-family: var(--font-primary);
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  letter-spacing: 2px;
+}
+.case-meta {
+  font-size: 0.9rem;
+  color: var(--champagne);
+  opacity: 0.8;
+  letter-spacing: 1px;
+}
+.case-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(245,245,220,0.1);
+}
+.case-stat {
+  text-align: center;
+}
+.case-stat-value {
+  font-family: var(--font-primary);
+  font-size: 1.8rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.case-stat-label {
+  font-size: 0.85rem;
+  color: var(--champagne);
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.case-description {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--champagne);
+  opacity: 0.9;
+  margin-bottom: 2rem;
+}
+.case-description strong {
+  font-family: var(--font-primary);
+  color: var(--beige);
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+.case-insights {
+  background: rgba(212,175,55,0.08);
+  border-left: 3px solid var(--gold);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+}
+.case-insights-title {
+  font-weight: 600;
+  color: var(--beige);
+  margin-bottom: 0.5rem;
+}
+.case-insights-text {
+  font-size: 0.95rem;
+  color: var(--champagne);
+  line-height: 1.7;
+}
+.case-feedback {
+  background: rgba(245,245,220,0.04);
+  border: 1px solid rgba(245,245,220,0.1);
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+.case-feedback-quote {
+  font-style: italic;
+  color: var(--champagne);
+  margin-bottom: 0.8rem;
+  font-size: 1rem;
+}
+.case-feedback-author {
+  font-size: 0.9rem;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+.case-improvements {
+  font-size: 0.95rem;
+  color: var(--champagne);
+}
+.case-improvements strong {
+  color: var(--beige);
+}
+.case-improvements ul {
+  margin-left: 1.5rem;
+  margin-top: 0.5rem;
+}
+.case-improvements li {
+  margin-bottom: 0.5rem;
+}
+
+/* Testimonials Section */
+.testimonials-section {
+  position: relative;
+  padding: 10rem 5%;
+  background: var(--jet-black);
+  overflow: hidden;
+}
+#bg3d-testimonials {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0.4;
+}
+.testimonials-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.testimonials-wrapper {
+  position: relative;
+  height: 600px;
+  perspective: 1500px;
+}
+.testimonial-card {
+  position: absolute;
+  width: 420px;
+  height: 520px;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(245,245,220,0.2);
+  border-radius: 25px;
+  padding: 3rem 2.5rem;
+  transition: all 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+  cursor: pointer;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.testimonial-card.center {
+  z-index: 3;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  box-shadow: 0 15px 50px rgba(245,245,220,0.25);
+}
+.testimonial-card.left-behind {
+  z-index: 1;
+  transform: translate(-120%, -50%) scale(0.85) rotateY(15deg);
+  opacity: 0.5;
+}
+.testimonial-card.right-behind {
+  z-index: 1;
+  transform: translate(20%, -50%) scale(0.85) rotateY(-15deg);
+  opacity: 0.5;
+}
+.testimonial-card:hover {
+  border-color: rgba(245,245,220,0.35);
+  box-shadow: 0 20px 60px rgba(245,245,220,0.35);
+  background: rgba(0,0,0,0.75);
+}
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 1.5rem;
+}
+.star {
+  font-size: 1.4rem;
+  color: var(--gold);
+  transition: all 0.3s ease;
+}
+.star.filled {
+  color: var(--gold);
+  text-shadow: 0 0 8px rgba(212,175,55,0.6);
+}
+.star.half {
+  background: linear-gradient(90deg, var(--gold) 50%, rgba(245,245,220,0.3) 50%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.star.empty {
+  color: rgba(245,245,220,0.3);
+}
+.testimonial-text {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--champagne);
+  margin-bottom: 2rem;
+  font-style: italic;
+  flex-grow: 1;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  border-top: 1px solid rgba(245,245,220,0.15);
+  padding-top: 1.5rem;
+}
+.author-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(212,175,55,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-primary);
+  font-size: 1.5rem;
+  color: var(--beige);
+  flex-shrink: 0;
+}
+.author-info h4 {
+  color: var(--beige);
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+  letter-spacing: 1px;
+}
+.author-info p {
+  color: var(--gold);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+/* Early Access Section */
+.early-access-section {
+  position: relative;
+  padding: 10rem 5%;
+  background: var(--olive-black);
+  overflow: hidden;
+}
+#bg3d-access {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0.5;
+}
+.access-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+}
+#countdown-wrapper {
+  background: rgba(245, 245, 220, 0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 4rem 3rem;
+  box-shadow: 0 0 40px rgba(245, 245, 220, 0.15);
+  transition: all 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+  border: 1.5px solid rgba(245, 245, 220, 0.15);
+  opacity: 0;
+  transform: translateY(60px) scale(0.95);
+}
+#countdown-wrapper.reveal-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+#countdown-wrapper:hover {
+  box-shadow: 0 0 60px rgba(245, 245, 220, 0.3);
+  transform: translateY(-5px) scale(1);
+  border-color: rgba(245, 245, 220, 0.25);
+}
+#countdown {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+  align-items: center;
+}
+.count-segment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  perspective: 400px;
+}
+.count-number {
+  font-family: var(--font-primary);
+  font-size: 4rem;
+  color: var(--beige);
+  font-weight: 400;
+  letter-spacing: 3px;
+  filter: drop-shadow(0 0 12px rgba(245, 245, 220, 0.4));
+  animation: digitPulse 3s ease-in-out infinite;
+  display: inline-block;
+  position: relative;
+}
+@keyframes digitPulse {
+  0%, 100% {opacity: 1;}
+  50% {opacity: 0.85;}
+}
+.count-number.flip {
+  animation: flipDigit 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+  filter: blur(2px) brightness(1.3) drop-shadow(0 0 18px rgba(245, 245, 220, 0.7));
+}
+@keyframes flipDigit {
+  0% {transform: rotateX(0deg) scale(1); opacity: 1;}
+  50% {transform: rotateX(90deg) scale(0.8); opacity: 0.5;}
+  100% {transform: rotateX(0deg) scale(1); opacity: 1;}
+}
+.count-label {
+  font-size: 0.8rem;
+  color: var(--champagne);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.75;
+  font-weight: 600;
+}
+.count-separator {
+  font-size: 2.5rem;
+  color: var(--beige);
+  opacity: 0.6;
+  animation: blinkDot 2s ease-in-out infinite;
+}
+@keyframes blinkDot {
+  0%, 100% {opacity: 0.6;}
+  50% {opacity: 0.3;}
+}
+.access-btn {
+  background: var(--champagne);
+  color: var(--jet-black);
+  padding: 1.2rem 2.8rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  font-family: var(--font-primary);
+  cursor: pointer;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 4px 20px rgba(247,231,206,0.25);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.access-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: var(--beige);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+}
+.access-btn:hover::before {
+  width: 400px;
+  height: 400px;
+}
+.access-btn span {
+  position: relative;
+  z-index: 1;
+}
+.access-btn:hover {
+  box-shadow: 0 0 40px rgba(245,245,220,0.4);
+  transform: scale(1.05);
+}
+
+/* Footer */
+.footer-copyright {
+  background: #000;
+  padding: 2.5rem;
+  text-align: center;
+  color: var(--champagne);
+  opacity: 0.7;
+  font-family: var(--font-primary);
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+  * {cursor: auto;}
+  #custom-cursor, #cursor-ring {display: none;}
+  
+  .nav-links {display: none;}
+  .nav-button {display: none;}
+  .menu-icon {display: block;}
+  .extended-menu {width: 85%; right: -90%;}
+  .extended-menu.active {right: 7.5%;}
+  .testimonial-card {width: 90%; max-width: 400px; height: auto; min-height: 480px;}
+  .testimonial-card.left-behind,
+  .testimonial-card.right-behind {display: none;}
+  .testimonials-wrapper {height: 550px;}
+  #countdown {gap: 1.5rem; flex-wrap: wrap;}
+  .count-number {font-size: 3rem;}
+  #countdown-wrapper {padding: 2.5rem 2rem;}
+  .access-btn {width: 100%; max-width: 320px;}
+  .case-stats-grid {grid-template-columns: 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="custom-cursor"></div>
+<div id="cursor-ring"></div>
+
+<div class="bg-orbs" id="bgOrbs"></div>
+
+<nav>
+  <div class="nav-content">
+    <div class="logo-text" onclick="goHome()">RSI</div>
+    <ul class="nav-links">
+      <li><a href="http://one.rsinternational.net/">Home</a></li>
+      <li><a href="http://one.rsinternational.net/#services">Services</a></li>
+      <li><a href="http://one.rsinternational.net/#about">Vision</a></li>
+      <li><a onclick="toggleMenu()">Menu</a></li>
+    </ul>
+    <a href="https://tally.so/r/w764Qa" target="_blank" class="nav-button">Book a Meeting</a>
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+  </div>
+</nav>
+
+<div class="extended-menu" id="menu">
+  <a href="http://team.rsinternational.net/">Team</a>
+  <a href="http://partners.rsinternational.net/">Partners</a>
+  <a href="http://client.rsinternational.net/" class="active-page">Clients</a>
+  <a href="http://studio.rsinternational.net/">RSI Studios</a>
+  <a href="https://calendly.com/inquireareez/45" target="_blank">Talk to CEO</a>
+</div>
+
+<section class="hero-clients" id="home">
+  <div class="hero-bg">
+    <div class="moving-image active"></div>
+    <div class="moving-image"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Our Esteemed Clients</h1>
+    <p>Those Who Define Elegance in Motion</p>
+  </div>
+</section>
+
+<section class="qualified" id="about">
+  <div class="qualified-content reveal-active">
+    <h2>Who Is Qualified to Be Our Customer</h2>
+    <p>
+      Our clientele comprises individuals for whom time is the rarest currency those whose presence exudes grace, intellect, and understated power. 
+      They are the well-mannered, elegant, and lovable ultra-affluent individuals who command oceans and skies alike the proud owners of yachts and private aircraft.
+    </p>
+    <p>
+      Rao Sons International extends its hand to those visionaries who seek not just management, but mastery  
+      a seamless harmony between their lifestyle and technology.
+    </p>
+    <p>
+      We are now open to cultivating early connections and we invite you to be among the pioneering few to be featured in this distinguished section.
+    </p>
+  </div>
+</section>
+
+<section class="case-study-section">
+  <canvas id="bg3d-case"></canvas>
+  <div class="case-study-content">
+    <h2 class="section-title">Explore Our Case Studies</h2>
+    <div class="case-study-card">
+      <div class="case-image">
+        <video 
+          autoplay 
+          muted 
+          loop 
+          playsinline 
+          preload="auto" 
+          style="width:100%; height:100%; object-fit:cover;">
+            <source src="/images/clientVideo.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="case-info">
+        <div class="case-header">
+          <div class="case-client-name">Lia Kia</div>
+          <div class="case-meta">Private Yacht & Aircraft Owner | Beta Phase</div>
+        </div>
+        
+        <div class="case-stats-grid">
+          <div class="case-stat">
+            <div class="case-stat-value">45</div>
+            <div class="case-stat-label">Days Testing</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-value">10</div>
+            <div class="case-stat-label">Hours Saved Monthly</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-value">94%</div>
+            <div class="case-stat-label">Maintenance Efficiency</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-value">3.9/5</div>
+            <div class="case-stat-label">Experience Rating</div>
+          </div>
+        </div>
+
+        <p class="case-description">
+          <strong>RSI Maintenance Intelligence ~ Beta v0.9</strong><br><br>
+          Lia Kia tested our precision-built system designed to manage high-value assets through automated maintenance tracking, predictive analytics, and expense management. Operating both a private yacht and executive aircraft, she experienced firsthand how our platform consolidates scattered logs and documentation into a unified, real-time control panel.
+        </p>
+
+        <div class="case-insights">
+          <div class="case-insights-title">🧠 Key Insights</div>
+          <div class="case-insights-text">
+            Lia reported significant time savings due to automated maintenance reminders and the intuitive expense dashboard. The system successfully monitored 1 yacht and 1 aircraft with 89% expense tracking efficiency, allowing smoother operations and improved visibility for both her crew and management staff.
+          </div>
+        </div>
+
+        <div class="case-feedback">
+          <div class="case-feedback-quote">
+            "The platform already feels elegant and powerful. I'd love to see more automation layers and smarter analytics in the final version. Excited to experience how RSI will polish this into something extraordinary."
+          </div>
+          <div class="case-feedback-author">~ Lia Kia, Beta Tester</div>
+        </div>
+
+        <div class="case-improvements">
+          <strong>💬 Improvement Suggestions:</strong>
+          <ul>
+            <li>Increase system efficiency for faster sync and updates</li>
+            <li>Add advanced automation and predictive modules</li>
+            <li>Expand reporting tools for financial and maintenance insights</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section">
+  <canvas id="bg3d-testimonials"></canvas>
+  <div class="testimonials-content">
+    <h2 class="section-title">Early Reviews From Testers</h2>
+    <div class="testimonials-wrapper">
+      <div class="testimonial-card center" data-index="0">
+        <div>
+          <div class="stars">
+            <span class="star filled">★</span>
+            <span class="star filled">★</span>
+            <span class="star filled">★</span>
+            <span class="star filled">★</span>
+            <span class="star empty">★</span>
+          </div>
+          <p class="testimonial-text">Loved the entire experience! The beta version already saves me so much time managing my aircraft expenses. Everything feels polished, clean, and actually built for people who value their time. Can't wait for the official launch, really grateful for what you guys are building!</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-image">MAF</div>
+          <div class="author-info">
+            <h4>Majid Al Futtaim</h4>
+            <p>Business Magnate</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial-card left-behind" data-index="1">
+        <div>
+          <div class="stars">
+            <span class="star filled">★</span>
+            <span class="star filled">★</span>
+            <span class="star filled">★</span>
+            <span class="star filled">★</span>
+            <span class="star empty">★</span>
+          </div>
+          <p class="testimonial-text">Solid platform reminders are timely and the interface feels smooth. Would love to see the Fueling History feature added soon, that's something I'm looking forward to. Overall, great product and very promising!</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-image">WJ</div>
+          <div class="author-info">
+            <h4>Wang Jianlin</h4>
+            <p>Chairman, Dalian Wanda Group</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial-card right-behind" data-index="2">
+        <div>
+          <div class="stars">
+            <span class="star filled">★</span>
+            <span class="star filled">★</span>
+            <span class="star empty">★</span>
+            <span class="star empty">★</span>
+            <span class="star empty">★</span>
+          </div>
+          <p class="testimonial-text">The idea is good, but the beta felt underpowered. It lagged a few times and still misses deeper expense tracking features. For something targeting elite asset owners, expectations are higher. Excited for the next version, but this one didn't quite hit the mark.</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-image">JL</div>
+          <div class="author-info">
+            <h4>Joe Lewis</h4>
+            <p>British Billionaire Investor</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="early-access-section">
+  <canvas id="bg3d-access"></canvas>
+  <div class="access-content">
+    <div id="countdown-wrapper">
+      <div id="countdown"></div>
+      <a href="https://tally.so/r/w764Qa" target="_blank" class="access-btn">
+        <span>Get Early Access</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-copyright">
+  <p>© 2025 RSI ALL RIGHTS RESERVED</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Custom Cursor
+const cursor = document.getElementById('custom-cursor');
+const cursorRing = document.getElementById('cursor-ring');
+
+let mouseX = 0, mouseY = 0;
+let cursorX = 0, cursorY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function animateCursor() {
+  cursorX += (mouseX - cursorX) * 0.2;
+  cursorY += (mouseY - cursorY) * 0.2;
+  ringX += (mouseX - ringX) * 0.1;
+  ringY += (mouseY - ringY) * 0.1;
+  
+  cursor.style.transform = `translate(${cursorX - 10}px, ${cursorY - 10}px)`;
+  cursorRing.style.transform = `translate(${ringX - 20}px, ${ringY - 20}px)`;
+  
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Create floating orbs
+function createOrbs() {
+  const container = document.getElementById('bgOrbs');
+  for (let i = 0; i < 15; i++) {
+    const orb = document.createElement('div');
+    orb.className = 'orb';
+    orb.style.width = Math.random() * 250 + 100 + 'px';
+    orb.style.height = orb.style.width;
+    orb.style.left = Math.random() * 100 + '%';
+    orb.style.animationDuration = Math.random() * 30 + 20 + 's';
+    orb.style.animationDelay = Math.random() * 5 + 's';
+    container.appendChild(orb);
+  }
+}
+createOrbs();
+
+// Menu toggle
+function toggleMenu() {
+  document.getElementById('menu').classList.toggle('active');
+}
+
+document.querySelectorAll('.extended-menu a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('menu').classList.remove('active');
+  });
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.getElementById('menu').classList.remove('active');
+  }
+});
+
+function goHome() {
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// Hero image rotation
+let currentImageIndex = 0;
+const heroImages = document.querySelectorAll('.moving-image');
+setInterval(() => {
+  heroImages[currentImageIndex].classList.remove('active');
+  currentImageIndex = (currentImageIndex + 1) % heroImages.length;
+  heroImages[currentImageIndex].classList.add('active');
+}, 8000);
+
+let mouse3DX = 0, mouse3DY = 0;
+document.addEventListener('mousemove', (e) => {
+  mouse3DX = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse3DY = -(e.clientY / window.innerHeight) * 2 + 1;
+});
+
+// Three.js Case Study Starfield
+const sceneCase = new THREE.Scene();
+const cameraCase = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const rendererCase = new THREE.WebGLRenderer({canvas: document.getElementById('bg3d-case'), alpha: true});
+rendererCase.setSize(window.innerWidth, window.innerHeight);
+
+const starsGeometryCase = new THREE.BufferGeometry();
+const positionsCase = new Float32Array(1000 * 3);
+for (let i = 0; i < 1000; i++) {
+  positionsCase[i * 3] = (Math.random() - 0.5) * 2000;
+  positionsCase[i * 3 + 1] = (Math.random() - 0.5) * 2000;
+  positionsCase[i * 3 + 2] = -Math.random() * 2000;
+}
+starsGeometryCase.setAttribute('position', new THREE.BufferAttribute(positionsCase, 3));
+const starMaterialCase = new THREE.PointsMaterial({color: 0xf5f5dc, size: 2.2, transparent: true, opacity: 1});
+const starsCase = new THREE.Points(starsGeometryCase, starMaterialCase);
+sceneCase.add(starsCase);
+cameraCase.position.z = 5;
+
+function animateCase() {
+  requestAnimationFrame(animateCase);
+  starsCase.rotation.y += 0.0003;
+  starsCase.rotation.x += 0.0001;
+  cameraCase.position.x += (mouse3DX * 0.5 - cameraCase.position.x) * 0.05;
+  cameraCase.position.y += (mouse3DY * 0.5 - cameraCase.position.y) * 0.05;
+  cameraCase.lookAt(sceneCase.position);
+  rendererCase.render(sceneCase, cameraCase);
+}
+animateCase();
+
+// Three.js Testimonials Starfield
+const sceneTestimonials = new THREE.Scene();
+const cameraTestimonials = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const rendererTestimonials = new THREE.WebGLRenderer({canvas: document.getElementById('bg3d-testimonials'), alpha: true});
+rendererTestimonials.setSize(window.innerWidth, window.innerHeight);
+
+const starsGeometryTestimonials = new THREE.BufferGeometry();
+const positionsTestimonials = new Float32Array(800 * 3);
+for (let i = 0; i < 800; i++) {
+  positionsTestimonials[i * 3] = (Math.random() - 0.5) * 2000;
+  positionsTestimonials[i * 3 + 1] = (Math.random() - 0.5) * 2000;
+  positionsTestimonials[i * 3 + 2] = -Math.random() * 2000;
+}
+starsGeometryTestimonials.setAttribute('position', new THREE.BufferAttribute(positionsTestimonials, 3));
+const starMaterialTestimonials = new THREE.PointsMaterial({color: 0xf5f5dc, size: 1.8, transparent: true, opacity: 0.8});
+const starsTestimonials = new THREE.Points(starsGeometryTestimonials, starMaterialTestimonials);
+sceneTestimonials.add(starsTestimonials);
+cameraTestimonials.position.z = 5;
+
+function animateTestimonials() {
+  requestAnimationFrame(animateTestimonials);
+  starsTestimonials.rotation.y += 0.0002;
+  starsTestimonials.rotation.x += 0.00005;
+  cameraTestimonials.position.x += (mouse3DX * 0.3 - cameraTestimonials.position.x) * 0.03;
+  cameraTestimonials.position.y += (mouse3DY * 0.3 - cameraTestimonials.position.y) * 0.03;
+  cameraTestimonials.lookAt(sceneTestimonials.position);
+  rendererTestimonials.render(sceneTestimonials, cameraTestimonials);
+}
+animateTestimonials();
+
+// Three.js Early Access Starfield
+const sceneAccess = new THREE.Scene();
+const cameraAccess = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const rendererAccess = new THREE.WebGLRenderer({canvas: document.getElementById('bg3d-access'), alpha: true});
+rendererAccess.setSize(window.innerWidth, window.innerHeight);
+
+const starsGeometryAccess = new THREE.BufferGeometry();
+const positionsAccess = new Float32Array(900 * 3);
+for (let i = 0; i < 900; i++) {
+  positionsAccess[i * 3] = (Math.random() - 0.5) * 2000;
+  positionsAccess[i * 3 + 1] = (Math.random() - 0.5) * 2000;
+  positionsAccess[i * 3 + 2] = -Math.random() * 2000;
+}
+starsGeometryAccess.setAttribute('position', new THREE.BufferAttribute(positionsAccess, 3));
+const starMaterialAccess = new THREE.PointsMaterial({color: 0xf5f5dc, size: 2, transparent: true, opacity: 0.9});
+const starsAccess = new THREE.Points(starsGeometryAccess, starMaterialAccess);
+sceneAccess.add(starsAccess);
+cameraAccess.position.z = 5;
+
+function animateAccess() {
+  requestAnimationFrame(animateAccess);
+  starsAccess.rotation.y += 0.00025;
+  starsAccess.rotation.x += 0.0001;
+  cameraAccess.position.x += (mouse3DX * 0.4 - cameraAccess.position.x) * 0.04;
+  cameraAccess.position.y += (mouse3DY * 0.4 - cameraAccess.position.y) * 0.04;
+  cameraAccess.lookAt(sceneAccess.position);
+  rendererAccess.render(sceneAccess, cameraAccess);
+}
+animateAccess();
+
+// Resize handler for all canvases
+window.addEventListener('resize', () => {
+  cameraCase.aspect = window.innerWidth / window.innerHeight;
+  cameraCase.updateProjectionMatrix();
+  rendererCase.setSize(window.innerWidth, window.innerHeight);
+  
+  cameraTestimonials.aspect = window.innerWidth / window.innerHeight;
+  cameraTestimonials.updateProjectionMatrix();
+  rendererTestimonials.setSize(window.innerWidth, window.innerHeight);
+  
+  cameraAccess.aspect = window.innerWidth / window.innerHeight;
+  cameraAccess.updateProjectionMatrix();
+  rendererAccess.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Testimonial rotation
+let currentTestimonialIndex = 0;
+const testimonials = document.querySelectorAll('.testimonial-card');
+
+function rotateTestimonials() {
+  testimonials.forEach((card, index) => {
+    card.classList.remove('center', 'left-behind', 'right-behind');
+    
+    if (index === currentTestimonialIndex) {
+      card.classList.add('center');
+    } else if (index === (currentTestimonialIndex - 1 + testimonials.length) % testimonials.length) {
+      card.classList.add('left-behind');
+    } else if (index === (currentTestimonialIndex + 1) % testimonials.length) {
+      card.classList.add('right-behind');
+    }
+  });
+  
+  currentTestimonialIndex = (currentTestimonialIndex + 1) % testimonials.length;
+}
+
+setInterval(rotateTestimonials, 10000);
+
+// Countdown Timer - 30 days
+let target = new Date();
+target.setDate(target.getDate() + 30);
+let previousValues = {days: -1, hours: -1, minutes: -1, seconds: -1};
+
+function updateCountdown() {
+  let now = Date.now();
+  let diff = target - now;
+  
+  if (diff <= 0) {
+    document.getElementById('countdown').innerHTML = `<div class="count-segment"><span class="count-number">Launch Time!</span></div>`;
+    return;
+  }
+  
+  let days = Math.floor(diff / 86400000);
+  let hours = Math.floor(diff / 3600000) % 24;
+  let minutes = Math.floor(diff / 60000) % 60;
+  let seconds = Math.floor(diff / 1000) % 60;
+  
+  let daysChanged = previousValues.days !== days;
+  let hoursChanged = previousValues.hours !== hours;
+  let minutesChanged = previousValues.minutes !== minutes;
+  let secondsChanged = previousValues.seconds !== seconds;
+  
+  document.getElementById('countdown').innerHTML = `
+    <div class="count-segment">
+      <span class="count-number ${daysChanged ? 'flip' : ''}">${days}</span>
+      <span class="count-label">Days</span>
+    </div>
+    <span class="count-separator">:</span>
+    <div class="count-segment">
+      <span class="count-number ${hoursChanged ? 'flip' : ''}">${hours.toString().padStart(2, '0')}</span>
+      <span class="count-label">Hours</span>
+    </div>
+    <span class="count-separator">:</span>
+    <div class="count-segment">
+      <span class="count-number ${minutesChanged ? 'flip' : ''}">${minutes.toString().padStart(2, '0')}</span>
+      <span class="count-label">Minutes</span>
+    </div>
+    <span class="count-separator">:</span>
+    <div class="count-segment">
+      <span class="count-number ${secondsChanged ? 'flip' : ''}">${seconds.toString().padStart(2, '0')}</span>
+      <span class="count-label">Seconds</span>
+    </div>
+  `;
+  
+  previousValues = {days, hours, minutes, seconds};
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Scroll reveal animations
+function revealOnScroll() {
+  const caseCard = document.querySelector('.case-study-card');
+  const countdownWrapper = document.getElementById('countdown-wrapper');
+  const windowHeight = window.innerHeight;
+  
+  if (caseCard) {
+    const elementTop = caseCard.getBoundingClientRect().top;
+    if (elementTop < windowHeight - 100) {
+      caseCard.classList.add('reveal-active');
+    }
+  }
+  
+  if (countdownWrapper) {
+    const elementTop = countdownWrapper.getBoundingClientRect().top;
+    if (elementTop < windowHeight - 150) {
+      countdownWrapper.classList.add('reveal-active');
+    }
+  }
+}
+
+window.addEventListener('scroll', revealOnScroll);
+revealOnScroll();
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const targetId = link.getAttribute('href').substring(1);
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+  });
+});
+</script>
+</body>
+</html>

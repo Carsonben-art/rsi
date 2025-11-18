@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSI Studio | Vendor Partnership</title>
+<meta name="description" content="Become an RSI Studio Partner. White-label solutions for agencies expanding their capabilities.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+:root {
+  --bg-1: #0A0A0A;
+  --bg-2: #141414;
+  --bg-light: #F9FAFB;
+  --text: #FFFFFF;
+  --text-dark: #111111;
+  --muted: #B3B3B3;
+  --accent: #FF4D6D;
+  --accent-hover: #FF6A88;
+  --grad: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  --glow: 0 0 20px rgba(255, 77, 109, 0.4);
+}
+
+* {margin: 0; padding: 0; box-sizing: border-box;}
+
+body, html {
+  background: var(--bg-1);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  line-height: 1.6;
+  cursor: none;
+}
+
+/* Custom Cursor */
+#cursor {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: difference;
+  transition: transform 0.2s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+
+#cursor.active {
+  opacity: 1;
+}
+
+#cursor.hover {
+  transform: scale(2.5);
+  background: rgba(255, 77, 109, 0.5);
+}
+
+/* Noise Texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><filter id="noise"><feTurbulence baseFrequency="0.9" numOctaves="4"/></filter><rect width="200" height="200" filter="url(%23noise)" opacity="0.05"/></svg>');
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Floating Background Orbs */
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 77, 109, 0.15), transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.bg-orb-1 {
+  width: 600px;
+  height: 600px;
+  top: 10%;
+  right: -10%;
+  animation: float 20s ease-in-out infinite alternate;
+}
+
+.bg-orb-2 {
+  width: 500px;
+  height: 500px;
+  bottom: 20%;
+  left: -5%;
+  animation: float 25s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes float {
+  from { transform: translate(0, 0); }
+  to { transform: translate(80px, 60px); }
+}
+
+/* Glass Effect */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Coral Neon Divider */
+.neon-divider {
+  height: 2px;
+  background: var(--grad);
+  margin: 8rem auto;
+  max-width: 0;
+  box-shadow: var(--glow);
+  opacity: 0;
+  transition: max-width 1.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s ease;
+}
+
+.neon-divider.active {
+  max-width: 200px;
+  opacity: 1;
+}
+
+/* Section Transitions */
+.section-transition {
+  height: 120px;
+  background: linear-gradient(to bottom, var(--bg-1), var(--bg-light));
+}
+
+.section-transition-reverse {
+  height: 120px;
+  background: linear-gradient(to bottom, var(--bg-light), var(--bg-1));
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  z-index: 1000;
+  display: flex;
+  gap: 2.5rem;
+  padding: 1.3rem 3rem;
+  border-radius: 50px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  animation: floatNav 3s ease-in-out infinite;
+}
+
+@keyframes floatNav {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-8px); }
+}
+
+.bottom-nav:hover {
+  transform: translateX(-50%) scale(1.05);
+  box-shadow: 0 0 30px rgba(255, 77, 109, 0.4), 0 10px 50px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 77, 109, 0.3);
+}
+
+.bottom-nav.scrolled {
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bottom-nav a, .bottom-nav button {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  background: none;
+  border: none;
+  padding: 0;
+  position: relative;
+}
+
+.bottom-nav a:hover, .bottom-nav button:hover {
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+/* Menu Panel */
+.menu-panel {
+  position: fixed;
+  right: -400px;
+  top: 0;
+  width: 360px;
+  height: 100vh;
+  background: rgba(10, 10, 10, 0.98);
+  backdrop-filter: blur(30px);
+  box-shadow: -10px 0 50px rgba(0, 0, 0, 0.8);
+  z-index: 2000;
+  transition: right 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-panel.active {
+  right: 0;
+}
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.menu-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.menu-close {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-close:hover {
+  color: var(--accent);
+  transform: rotate(90deg);
+}
+
+.menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.menu-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 1rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+}
+
+.menu-links a:hover {
+  background: rgba(255, 77, 109, 0.1);
+  transform: translateX(10px);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14rem 5%;
+  overflow: hidden;
+  background: var(--bg-1);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 1200px;
+}
+
+.hero h1 {
+  font-size: 6rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  font-family: 'DM Sans', sans-serif;
+  opacity: 0;
+}
+
+.hero h1 .neon {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 1.4rem;
+  color: var(--muted);
+  margin-bottom: 3rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+  font-weight: 400;
+  opacity: 0;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+}
+
+.btn-primary {
+  background: var(--grad);
+  color: var(--text);
+  padding: 1.2rem 2.5rem;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  border: none;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 10px rgba(255, 77, 109, 0.15);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.btn-primary:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 4px 20px rgba(255, 77, 109, 0.25);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  padding: 1.2rem 2.5rem;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  border: 2px solid rgba(255, 77, 109, 0.3);
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-outline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--grad);
+  transition: left 0.5s ease;
+  z-index: -1;
+}
+
+.btn-outline:hover::before {
+  left: 0;
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Who Can Be Vendor Section */
+.vendor-intro {
+  padding: 10rem 5%;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.vendor-intro-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.vendor-intro h2 {
+  font-size: 4rem;
+  margin-bottom: 2rem;
+  letter-spacing: 1.5px;
+  line-height: 1.2;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-dark);
+}
+
+.vendor-intro p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+  color: #333333;
+  max-width: 900px;
+}
+
+.vendor-highlight {
+  background: linear-gradient(135deg, rgba(255, 77, 109, 0.15), rgba(255, 106, 136, 0.08));
+  border: 2px solid rgba(255, 77, 109, 0.3);
+  border-radius: 20px;
+  padding: 3rem;
+  margin-top: 2rem;
+  box-shadow: var(--glow);
+}
+
+.vendor-highlight h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: var(--accent);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.vendor-highlight p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333333;
+}
+
+/* Features Section */
+.features-section {
+  background: var(--bg-light);
+  color: var(--text-dark);
+  padding: 3rem 5% 4rem;
+  margin-top: 0;
+}
+
+.features-heading {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  color: var(--text-dark);
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* Features Grid */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: var(--bg-2);
+  border: 1px solid rgba(255, 77, 109, 0.15);
+  border-radius: 20px;
+  padding: 2.5rem;
+  transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
+  transform: skewX(25deg);
+  transition: left 0.8s ease;
+}
+
+.feature-card:hover::after {
+  left: 130%;
+}
+
+.feature-card:hover {
+  border-color: rgba(255, 77, 109, 0.3);
+  transform: translateY(10px) perspective(1000px) rotateX(2deg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.feature-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--accent);
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+/* Comparison Section */
+.comparison-section {
+  padding: 10rem 5%;
+  background: var(--bg-1);
+  position: relative;
+  overflow: hidden;
+}
+
+.comparison-section h2 {
+  font-size: 4rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-family: 'DM Sans', sans-serif;
+  text-transform: uppercase;
+}
+
+.comparison-section p {
+  text-align: center;
+  font-size: 1.3rem;
+  color: var(--muted);
+  margin-bottom: 5rem;
+  font-style: italic;
+}
+
+.comparison-table {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 280px repeat(3, 1fr);
+  gap: 1rem;
+  padding: 0 1rem 2rem;
+  border-bottom: 2px solid rgba(255, 77, 109, 0.2);
+  margin-bottom: 2rem;
+}
+
+.table-header-cell {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.table-header-cell:first-child {
+  text-align: left;
+  color: var(--muted);
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: 280px repeat(3, 1fr);
+  gap: 1rem;
+  padding: 2rem 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  background: var(--bg-2);
+  transition: all 0.4s ease;
+  align-items: center;
+}
+
+.comparison-row:hover {
+  border-color: rgba(255, 77, 109, 0.3);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.comparison-row.highlight {
+  background: linear-gradient(135deg, rgba(255, 77, 109, 0.15), rgba(255, 106, 136, 0.08));
+  border: 2px solid rgba(255, 77, 109, 0.4);
+  box-shadow: var(--glow);
+}
+
+.comparison-row.highlight:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 40px rgba(255, 77, 109, 0.6);
+}
+
+.metric-name {
+  font-weight: 600;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.metric-value {
+  text-align: center;
+  font-size: 1rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+}
+
+.check-mark {
+  color: #4ade80;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.x-mark {
+  color: #ef4444;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.partial-check {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.comparison-row.highlight .check-mark {
+  color: var(--accent);
+}
+
+/* CTA Section */
+.vendor-cta-section {
+  padding: 10rem 5%;
+  background: linear-gradient(135deg, rgba(255, 77, 109, 0.1), rgba(255, 106, 136, 0.05));
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.vendor-cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 77, 109, 0.15), transparent 70%);
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.vendor-cta-content {
+  position: relative;
+  z-index: 2;
+}
+
+.vendor-cta-section h2 {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-family: 'DM Sans', sans-serif;
+  text-transform: uppercase;
+}
+
+.vendor-cta-section p {
+  font-size: 1.3rem;
+  color: var(--muted);
+  margin-bottom: 3rem;
+  font-style: italic;
+}
+
+
+
+/* Footer */
+.footer {
+  padding: 2rem 5% 1rem;
+  background: var(--bg-2);
+  text-align: center;
+  border-top: 1px solid rgba(255, 77, 109, 0.15);
+}
+
+.footer-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+.copyright {
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 77, 109, 0.1);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+@media(max-width: 1024px) {
+  .table-header,
+  .comparison-row {
+    grid-template-columns: 250px repeat(3, 1fr);
+  }
+}
+
+@media(max-width: 768px) {
+  .hero h1 { font-size: 3rem; }
+  .hero p { font-size: 1.1rem; }
+  .vendor-intro h2, .comparison-section h2, .vendor-cta-section h2, .vendor-form-section h2 {
+    font-size: 2.5rem;
+  }
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  .table-header {
+    display: none;
+  }
+  .comparison-row {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .bottom-nav {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    width: 90%;
+  }
+  .menu-panel { width: 100%; right: -100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+  <nav class="bottom-nav glass" id="bottomNav">
+  <a href="https://calendly.com/inquireareez/45" target="_blank" rel="noopener noreferrer">Talk with CEO</a>
+  <a href="#comparison">Partnership</a>
+  <button onclick="toggleMenu()">Menu</button>
+</nav>
+
+<div class="menu-panel" id="menuPanel">
+  <div class="menu-header">
+    <div class="menu-logo">RSI STUDIO</div>
+    <button class="menu-close" onclick="toggleMenu()">×</button>
+  </div>
+  <div class="menu-links">
+    <a href="#home" onclick="toggleMenu()">Home</a>
+    <a href="#vendor-intro" onclick="toggleMenu()">Team</a>
+    <a href="mailto:partners@rsistudio.com" onclick="toggleMenu()">Inquire</a>
+    <a href="http://one.rsinternational.net/" target="_blank" onclick="toggleMenu()">RSI ONE</a>
+  </div>
+</div>
+
+<section class="hero" id="home">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="hero-content">
+    <h1><span class="neon">Become RSI's</span><br>Trusted Vendor</h1>
+    <p>Scale your agency with RSI Studio. White label solutions, data security, and world class execution. Expand your capabilities without expanding your overhead.</p>
+    <div class="hero-buttons">
+      <a href="https://tally.so/r/811zd5" target="_blank" class="btn-primary">Apply Now</a>
+      <a href="#comparison" class="btn-outline">Learn Partnership Model</a>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider" id="divider1"></div>
+<div class="section-transition"></div>
+
+<section class="vendor-intro reveal" id="vendor-intro">
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="vendor-intro-content">
+    <h2>Who Can Be a <span style="background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Vendor Partner</span></h2>
+    <p>RSI Studio partners with established, growing agencies targeting the top 1% of the market. If you're expanding your capabilities, seeking a trusted external execution team, and committed to delivering premium results: we're looking for you.</p>
+    
+    <div class="vendor-highlight">
+      <h3>The Ideal Partnership Profile</h3>
+      <p>You're a respectable agency with proven track record, sustainable growth momentum, and ambitious vision. You need a reliable external team that operates at your caliber, one that doesn't compromise quality, meets deadlines consistently, and makes you look exceptional to your clients. That's us.</p>
+    </div>
+
+    <div class="features-section">
+      <h2 class="features-heading">What We Bring to Partnership</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Complete White Label</h3>
+          <p>Your branding, our expertise. We work invisibly behind your brand, clients never know we're there. Full white label delivery with zero visibility to your proprietary relationships.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Data Security</h3>
+          <p>Enterprise grade security protocols. NDA protected workflows. Your client data stays yours. We operate under the highest confidentiality standards including HIPAA compliant, encrypted, and audited.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Fast Delivery</h3>
+          <p>Speed without compromise. We deliver accelerated timelines because we're obsessed with efficiency. Tight deadlines don't mean cut corners, they mean smarter execution.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Experienced Team</h3>
+          <p>Veterans with 5 to 7+ years average experience. Designers, developers, architects who've built for Fortune 500s to startups. They bring judgment, not just code.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Cost Effective Solutions</h3>
+          <p>Premium quality without premium markup. Our pricing model lets you scale capacity without bloating headcount. Outsource strategically, not desperately.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Brand Level Philosophy</h3>
+          <p>Every project treated like it's for a Fortune 500 company. We don't operate on tiers, everything gets premium thinking. Your brand reputation is ours too.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider" id="divider2"></div>
+<div class="section-transition"></div>
+
+<section class="comparison-section reveal" id="comparison">
+  <h2><span style="background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">RSI Studio</span> vs Other Solutions</h2>
+  <p>Why partner with us instead of going solo?</p>
+
+  <div class="comparison-table">
+    <div class="table-header">
+      <div class="table-header-cell">Metric</div>
+      <div class="table-header-cell">RSI Studio Partnership</div>
+      <div class="table-header-cell">Freelancers</div>
+      <div class="table-header-cell">Expanding Internal Team</div>
+    </div>
+    
+    <div class="comparison-row highlight">
+      <div class="metric-name">Reliability</div>
+      <div class="metric-value"><span class="check-mark">✓</span></div>
+      <div class="metric-value"><span class="x-mark">✕</span></div>
+      <div class="metric-value"><span class="partial-check">◐</span></div>
+    </div>
+
+    <div class="comparison-row">
+      <div class="metric-name">Cost Effectiveness</div>
+      <div class="metric-value"><span class="check-mark">✓</span></div>
+      <div class="metric-value"><span class="partial-check">◐</span></div>
+      <div class="metric-value"><span class="x-mark">✕</span></div>
+    </div>
+
+    <div class="comparison-row highlight">
+      <div class="metric-name">Long-Term Stability</div>
+      <div class="metric-value"><span class="check-mark">✓</span></div>
+      <div class="metric-value"><span class="x-mark">✕</span></div>
+      <div class="metric-value"><span class="partial-check">◐</span></div>
+    </div>
+
+    <div class="comparison-row">
+      <div class="metric-name">Internal Team Pressure</div>
+      <div class="metric-value"><span class="check-mark">✓</span></div>
+      <div class="metric-value"><span class="check-mark">✓</span></div>
+      <div class="metric-value"><span class="x-mark">✕</span></div>
+    </div>
+
+    <div class="comparison-row highlight">
+      <div class="metric-name">Workflow Smoothness</div>
+      <div class="metric-value"><span class="check-mark">✓</span></div>
+      <div class="metric-value"><span class="x-mark">✕</span></div>
+      <div class="metric-value"><span class="partial-check">◐</span></div>
+    </div>
+
+    <div class="comparison-row">
+      <div class="metric-name">Scalability</div>
+      <div class="metric-value"><span class="check-mark">✓</span></div>
+      <div class="metric-value"><span class="partial-check">◐</span></div>
+      <div class="metric-value"><span class="x-mark">✕</span></div>
+    </div>
+
+    <div class="comparison-row highlight">
+      <div class="metric-name">Quality Consistency</div>
+      <div class="metric-value"><span class="check-mark">✓</span></div>
+      <div class="metric-value"><span class="x-mark">✕</span></div>
+      <div class="metric-value"><span class="partial-check">◐</span></div>
+    </div>
+
+    <div class="comparison-row">
+      <div class="metric-name">Knowledge Retention</div>
+      <div class="metric-value"><span class="check-mark">✓</span></div>
+      <div class="metric-value"><span class="x-mark">✕</span></div>
+      <div class="metric-value"><span class="check-mark">✓</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider" id="divider3"></div>
+<div class="section-transition-reverse"></div>
+
+<section class="vendor-cta-section reveal">
+  <div class="vendor-cta-content">
+    <h2>Ready to Discuss Our Partnership?</h2>
+    <p>Let's talk about how RSI Studio becomes your unfair competitive advantage.</p>
+    <a href="https://tally.so/r/811zd5" target="_blank" class="btn-primary" style="display: inline-block; margin-top: 2rem;">Apply as Vendor Partner →</a>
+  </div>  
+</section>
+
+<div class="neon-divider" id="divider5"></div>
+
+<footer class="footer">
+  <div class="footer-logo">RSI STUDIO</div>
+  <div class="footer-links">
+    <a href="http://studio.rsinternational.net/">Back to Main Site</a>
+    <a href="mailto:team@RSInternational.net">team@RSInternational.net</a>
+    <a href="tel:+14379945030">+1 (437) 994-5030</a>
+  </div>
+  <div class="copyright">
+    © 2025 RS INTERNATIONALS. ALL RIGHTS RESERVED.
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// Custom Cursor
+const cursor = document.getElementById('cursor');
+let mouseX = 0, mouseY = 0;
+let cursorX = 0, cursorY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.classList.add('active');
+});
+
+function animateCursor() {
+  const dx = mouseX - cursorX;
+  const dy = mouseY - cursorY;
+  
+  cursorX += dx * 0.15;
+  cursorY += dy * 0.15;
+  
+  cursor.style.left = cursorX + 'px';
+  cursor.style.top = cursorY + 'px';
+  
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Cursor hover effects
+document.querySelectorAll('a, button, .feature-card, input, select, textarea').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+});
+
+// Navbar scroll effect
+const bottomNav = document.getElementById('bottomNav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 100) {
+    bottomNav.classList.add('scrolled');
+  } else {
+    bottomNav.classList.remove('scrolled');
+  }
+});
+
+// Hero Animation with GSAP
+window.addEventListener('load', () => {
+  gsap.fromTo('.hero h1', 
+    { y: 80, opacity: 0 },
+    { y: 0, opacity: 1, duration: 1.4, delay: 0.3, ease: 'power4.out' }
+  );
+  
+  gsap.fromTo('.hero p', 
+    { y: 60, opacity: 0 },
+    { y: 0, opacity: 1, duration: 1.4, delay: 0.5, ease: 'power4.out' }
+  );
+  
+  gsap.fromTo('.hero-buttons', 
+    { y: 40, opacity: 0 },
+    { y: 0, opacity: 1, duration: 1.4, delay: 0.7, ease: 'power4.out' }
+  );
+});
+
+// GSAP Scroll Animations
+gsap.utils.toArray('.reveal').forEach((el) => {
+  gsap.fromTo(el, 
+    { y: 100, opacity: 0 },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 1.2,
+      ease: 'power4.out',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 85%',
+        once: true
+      }
+    }
+  );
+});
+
+// Animate feature cards
+gsap.utils.toArray('.feature-card').forEach((card, index) => {
+  gsap.fromTo(card,
+    { y: 80, opacity: 0, scale: 0.95 },
+    {
+      y: 0,
+      opacity: 1,
+      scale: 1,
+      duration: 0.9,
+      delay: index * 0.15,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: card,
+        start: 'top 85%',
+        once: true
+      }
+    }
+  );
+});
+
+// Neon dividers animation
+document.querySelectorAll('.neon-divider').forEach((divider) => {
+  gsap.to(divider, {
+    scrollTrigger: {
+      trigger: divider,
+      start: 'top 90%',
+      once: true,
+      onEnter: () => divider.classList.add('active')
+    }
+  });
+});
+
+// Menu Toggle
+function toggleMenu() {
+  document.getElementById('menuPanel').classList.toggle('active');
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.getElementById('menuPanel').classList.remove('active');
+  }
+});
+
+// Smooth Scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('menuPanel').classList.remove('active');
+    }
+  });
+});
+
+// Form Submission - Removed (using Tally Form instead)
+
+// Parallax Effect for Orbs
+const debounce = (func, wait) => {
+  let timeout;
+  return (...args) => {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => func.apply(this, args), wait);
+  };
+};
+
+const parallaxOrbs = debounce(() => {
+  const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+  const orbs = document.querySelectorAll('.bg-orb');
+  
+  orbs.forEach(orb => {
+    const speed = 0.3;
+    const yPos = -(scrollTop * speed);
+    orb.style.transform = `translateY(${yPos}px)`;
+  });
+}, 10);
+
+window.addEventListener('scroll', parallaxOrbs, false);
+
+document.body.style.paddingBottom = '120px';
+</script>
+</body>
+</html>

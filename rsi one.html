@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>RSI ONE | Software House for Ultra Wealthy</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Norwester';
+  src: url('https://fonts.cdnfonts.com/s/14965/norwester.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tschichold';
+  src: url('https://fonts.cdnfonts.com/s/93805/BNExuberantATPTschichold.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('https://fonts.cdnfonts.com/s/14552/PlayfairDisplay-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --jet-black: #000000;
+  --olive-black: #0d0d0d;
+  --beige: #f5f5dc;
+  --champagne: #f7e7ce;
+  --gold: #d4af37;
+  --font-primary: 'Norwester', sans-serif;
+  --font-hero: 'Tschichold', serif;
+  --font-hero-alt: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box;
+  cursor: none;
+}
+
+body, html {
+  background: var(--jet-black); 
+  color: var(--champagne); 
+  font-family: var(--font-body); 
+  overflow-x: hidden; 
+  scroll-behavior: smooth;
+}
+
+/* Custom Cursor */
+#custom-cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--beige);
+  pointer-events: none;
+  z-index: 10001;
+  transition: transform 0.15s ease, opacity 0.3s ease;
+  opacity: 0;
+  mix-blend-mode: difference;
+}
+
+#cursor-ring {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transition: transform 0.2s ease, width 0.3s ease, height 0.3s ease;
+  opacity: 0;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+body:hover #custom-cursor,
+body:hover #cursor-ring {
+  opacity: 1;
+}
+
+#loading-screen {
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%;
+  background: var(--olive-black); 
+  display: flex; 
+  justify-content: center;
+  align-items: center; 
+  z-index: 9999; 
+  transition: opacity 1.5s ease;
+}
+#loading-screen.fade-out {
+  opacity: 0; 
+  pointer-events: none;
+}
+.loading-logo {
+  font-family: var(--font-hero); 
+  font-size: 6rem; 
+  color: var(--beige);
+  letter-spacing: 8px;
+}
+
+.bg-orbs {
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%;
+  z-index: 0; 
+  pointer-events: none; 
+  overflow: hidden;
+}
+.orb {
+  position: absolute; 
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,245,220,0.12), transparent);
+  animation: floatOrb linear infinite; 
+  opacity: 0;
+}
+@keyframes floatOrb {
+  0% {transform: translateY(100vh) scale(0); opacity: 0;}
+  10% {opacity: 0.5;}
+  90% {opacity: 0.5;}
+  100% {transform: translateY(-10vh) translateX(100px) scale(1); opacity: 0;}
+}
+
+nav {
+  position: fixed; 
+  top: 30px; 
+  left: 50%; 
+  transform: translateX(-50%);
+  z-index: 1000; 
+  width: 92%; 
+  max-width: 1300px;
+  transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  animation: navFloat 4s ease-in-out infinite;
+}
+@keyframes navFloat {
+  0%, 100% {transform: translateX(-50%) translateY(0);}
+  50% {transform: translateX(-50%) translateY(-8px);}
+}
+.nav-content {
+  background: rgba(0,0,0,0.7); 
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(245,245,220,0.15);
+  border-radius: 35px;
+  padding: 1rem 2.5rem; 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+  box-shadow: 0 0 25px rgba(245,245,220,0.2), 0 8px 32px rgba(0,0,0,0.3);
+  transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+nav:hover .nav-content {
+  box-shadow: 0 0 40px rgba(245,245,220,0.35), 0 12px 40px rgba(0,0,0,0.4);
+  transform: scale(1.02);
+  border-color: rgba(245,245,220,0.25);
+}
+.logo-text {
+  font-family: var(--font-hero); 
+  color: var(--beige);
+  font-size: 1.8rem; 
+  letter-spacing: 6px; 
+  transition: all 0.3s ease;
+  position: relative;
+  padding-bottom: 5px;
+  cursor: pointer;
+}
+.logo-text::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: translateX(-50%);
+  transition: width 0.4s ease;
+  box-shadow: 0 0 10px var(--gold);
+}
+.logo-text:hover::after {
+  width: 100%;
+  animation: goldGlow 1.5s ease-in-out infinite;
+}
+@keyframes goldGlow {
+  0%, 100% {opacity: 1; box-shadow: 0 0 10px var(--gold);}
+  50% {opacity: 0.7; box-shadow: 0 0 20px var(--gold);}
+}
+.nav-links {
+  list-style: none; 
+  display: flex; 
+  gap: 2.5rem; 
+  align-items: center;
+}
+.nav-links a {
+  color: var(--beige); 
+  text-decoration: none; 
+  font-weight: 600;
+  font-size: 0.95rem; 
+  transition: all 0.3s ease;
+  font-family: var(--font-primary);
+  letter-spacing: 1px;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.nav-links a:hover {
+  color: var(--jet-black);
+  background: var(--beige);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(245,245,220,0.3);
+}
+.nav-button {
+  background: var(--champagne); 
+  color: var(--jet-black);
+  padding: 0.7rem 1.8rem; 
+  border-radius: 12px; 
+  text-decoration: none;
+  font-family: var(--font-primary); 
+  transition: all 0.3s ease-in-out;
+  font-weight: 600; 
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(247,231,206,0.2);
+  cursor: pointer;
+}
+.nav-button:hover {
+  background: var(--beige); 
+  color: var(--jet-black);
+  box-shadow: 0 6px 25px rgba(245,245,220,0.5);
+  transform: scale(1.05);
+  text-shadow: 0 0 10px rgba(245,245,220,0.3);
+}
+.menu-icon {
+  display: none; 
+  color: var(--beige); 
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.extended-menu {
+  position: fixed; 
+  top: 50%;
+  right: -220px; 
+  width: 200px;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.75); 
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(245,245,220,0.15);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+  transition: right 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  display: flex; 
+  flex-direction: column; 
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  z-index: 999;
+}
+.extended-menu.active {
+  right: 20px;
+}
+.extended-menu a {
+  color: var(--beige); 
+  text-decoration: none; 
+  font-size: 0.9rem;
+  margin-bottom: 1.2rem; 
+  padding: 0.6rem 1rem; 
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  font-family: var(--font-primary);
+  letter-spacing: 1px;
+  opacity: 0;
+  width: 100%;
+  text-align: center;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.extended-menu.active a {
+  opacity: 1;
+  animation: fadeInMenuItemRight 0.5s forwards;
+}
+.extended-menu a:nth-child(1) {animation-delay: 0.05s;}
+.extended-menu a:nth-child(2) {animation-delay: 0.1s;}
+.extended-menu a:nth-child(3) {animation-delay: 0.15s;}
+.extended-menu a:nth-child(4) {animation-delay: 0.2s;}
+.extended-menu a:nth-child(5) {animation-delay: 0.25s;}
+.extended-menu a:nth-child(6) {animation-delay: 0.3s;}
+@keyframes fadeInMenuItemRight {
+  from {opacity: 0; transform: translateX(20px);}
+  to {opacity: 1; transform: translateX(0);}
+}
+.extended-menu a:hover {
+  color: var(--jet-black); 
+  background: var(--beige);
+  box-shadow: 0 3px 15px rgba(245,245,220,0.3);
+  border-color: rgba(245,245,220,0.2);
+}
+
+.hero {
+  position: relative; 
+  width: 100%; 
+  height: 100vh; 
+  overflow: hidden;
+  background: var(--jet-black);
+}
+#bg3d {
+  position: absolute; 
+  width: 100%; 
+  height: 100%; 
+  top: 0; 
+  left: 0; 
+  z-index: 0;
+}
+.hero-content {
+  position: relative; 
+  z-index: 1; 
+  display: flex; 
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center; 
+  height: 100%; 
+  text-align: center;
+}
+.hero h1 {
+  font-family: var(--font-primary); 
+  font-size: 11rem; 
+  color: var(--beige);
+  letter-spacing: 25px;
+  position: relative;
+  padding-bottom: 15px;
+  transition: all 0.3s ease;
+  font-weight: 400;
+  text-shadow: 0 0 40px rgba(245,245,220,0.3), 0 0 80px rgba(212,175,55,0.2);
+}
+.hero h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: translateX(-50%);
+  transition: width 0.4s ease;
+  box-shadow: 0 0 15px var(--gold), 0 0 30px rgba(212,175,55,0.5);
+}
+.hero h1:hover::after {
+  width: 60%;
+  animation: heroGoldGlow 1.5s ease-in-out infinite;
+}
+@keyframes heroGoldGlow {
+  0%, 100% {opacity: 1; box-shadow: 0 0 15px var(--gold), 0 0 30px rgba(212,175,55,0.5);}
+  50% {opacity: 0.7; box-shadow: 0 0 25px var(--gold), 0 0 50px rgba(212,175,55,0.7);}
+}
+.hero p {
+  font-size: 2rem; 
+  margin-top: 2rem; 
+  font-weight: 300;
+  letter-spacing: 2px; 
+  opacity: 0; 
+  animation: fadeInUp 1.2s forwards 0.5s;
+}
+@keyframes fadeInUp {
+  from {opacity: 0; transform: translateY(40px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.about {
+  background: var(--olive-black); 
+  padding: 10rem 5%; 
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#bg3d-about {
+  position: absolute; 
+  width: 100%; 
+  height: 100%; 
+  top: 0; 
+  left: 0; 
+  z-index: 0;
+  opacity: 0.5;
+}
+.about-content {
+  position: relative;
+  z-index: 1;
+}
+.about h2 {
+  font-family: var(--font-hero); 
+  font-size: 4.5rem; 
+  color: var(--beige);
+  margin-bottom: 3rem; 
+  letter-spacing: 5px;
+}
+.about p {
+  max-width: 1300px; 
+  margin: 0 auto; 
+  font-size: 1.35rem; 
+  line-height: 2.2;
+  color: var(--champagne); 
+  opacity: 0.95;
+  letter-spacing: 0.5px;
+}
+
+.services {
+  padding: 10rem 5%; 
+  text-align: center; 
+  background: var(--jet-black);
+  position: relative; 
+  z-index: 1;
+}
+.services h2 {
+  font-family: var(--font-hero); 
+  font-size: 4.5rem; 
+  color: var(--beige);
+  margin-bottom: 5rem; 
+  letter-spacing: 5px;
+}
+.service-grid {
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 3.5rem; 
+  max-width: 1500px; 
+  margin: 0 auto;
+  perspective: 1500px;
+}
+.service-card {
+  background: rgba(245,245,220,0.04);
+  border: 1px solid rgba(245,245,220,0.12);
+  border-radius: 25px; 
+  padding: 3.5rem;
+  transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  position: relative; 
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+.service-card::before {
+  content: ''; 
+  position: absolute; 
+  top: 0; 
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(245,245,220,0.12) 0%, transparent 70%);
+  opacity: 0; 
+  transition: opacity 0.4s ease;
+}
+.service-card:hover::before {opacity: 1;}
+.service-card:hover {
+  box-shadow: 0 0 30px rgba(245,245,220,0.2), 0 12px 35px rgba(0,0,0,0.35);
+  background: rgba(245,245,220,0.05);
+  border-color: rgba(245,245,220,0.2);
+  border-width: 1.5px;
+}
+.service-icon {
+  width: 80px; 
+  height: 80px; 
+  margin: 0 auto 2.5rem;
+  filter: drop-shadow(0 0 15px rgba(245,245,220,0.4));
+  animation: floatIcon 3s ease-in-out infinite;
+}
+@keyframes floatIcon {
+  0%, 100% {transform: translateY(0) rotate(0deg);}
+  50% {transform: translateY(-15px) rotate(5deg);}
+}
+.service-icon svg {width: 100%; height: 100%;}
+.service-card h3 {
+  color: var(--beige); 
+  font-size: 2.2rem; 
+  margin-bottom: 1.8rem;
+  font-family: var(--font-hero); 
+  letter-spacing: 2px;
+}
+.service-card p {
+  line-height: 2; 
+  color: var(--champagne); 
+  opacity: 0.92; 
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+}
+.coming-soon {
+  display: inline-block; 
+  background: var(--gold); 
+  color: var(--olive-black);
+  padding: 0.5rem 1.2rem; 
+  border-radius: 20px; 
+  font-size: 0.85rem;
+  font-weight: 700; 
+  margin-top: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.countdown-section {
+  padding: 10rem 5%; 
+  background: var(--jet-black); 
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#bg3d-footer {
+  position: absolute; 
+  width: 100%; 
+  height: 100%; 
+  top: 0; 
+  left: 0; 
+  z-index: 0;
+  opacity: 0.4;
+}
+.countdown-content {
+  position: relative;
+  z-index: 1;
+}
+.countdown-section h3 {
+  font-family: var(--font-hero); 
+  font-size: 3.5rem; 
+  color: var(--beige);
+  margin-bottom: 3rem; 
+  letter-spacing: 5px;
+}
+
+#countdown-wrapper {
+  max-width: 900px;
+  margin: 0 auto 5rem;
+  background: rgba(245, 245, 220, 0.05);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 3.5rem 3rem;
+  box-shadow: 0 0 40px rgba(245, 245, 220, 0.15);
+  transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(245, 245, 220, 0.15);
+}
+#countdown-wrapper:hover {
+  box-shadow: 0 0 60px rgba(245, 245, 220, 0.3);
+  transform: translateY(-3px);
+  border-color: rgba(245, 245, 220, 0.25);
+}
+#countdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 3rem;
+}
+.count-segment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  perspective: 400px;
+}
+.count-number {
+  font-family: var(--font-primary);
+  font-size: 4rem;
+  color: var(--beige);
+  font-weight: 400;
+  letter-spacing: 3px;
+  position: relative;
+  display: inline-block;
+  filter: drop-shadow(0 0 12px rgba(245, 245, 220, 0.4));
+  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+  animation: digitPulse 3s ease-in-out infinite;
+}
+@keyframes digitPulse {
+  0%, 100% {opacity: 1;}
+  50% {opacity: 0.85;}
+}
+.count-number.flip {
+  animation: flipDigit 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+  filter: blur(2px) brightness(1.3) drop-shadow(0 0 18px rgba(245, 245, 220, 0.7));
+}
+@keyframes flipDigit {
+  0% {transform: rotateX(0deg) scale(1); opacity: 1;}
+  50% {transform: rotateX(90deg) scale(0.8); opacity: 0.5;}
+  100% {transform: rotateX(0deg) scale(1); opacity: 1;}
+}
+.count-label {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--champagne);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.75;
+  font-weight: 600;
+}
+.count-separator {
+  font-size: 2.5rem;
+  color: var(--beige);
+  opacity: 0.6;
+  animation: blinkDot 2s ease-in-out infinite;
+}
+@keyframes blinkDot {
+  0%, 100% {opacity: 0.6;}
+  50% {opacity: 0.3;}
+}
+
+.waiting-list-btn,
+.cta-btn {
+  background: var(--champagne);
+  color: var(--jet-black);
+  padding: 1.2rem 2.8rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  font-family: var(--font-primary);
+  transition: all 0.3s ease-in-out;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 4px 20px rgba(247,231,206,0.25);
+  cursor: pointer;
+}
+.waiting-list-btn::before,
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: var(--beige);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+}
+.waiting-list-btn:hover::before,
+.cta-btn:hover::before {
+  width: 400px;
+  height: 400px;
+}
+.waiting-list-btn span,
+.cta-btn span {
+  position: relative;
+  z-index: 1;
+}
+.waiting-list-btn:hover,
+.cta-btn:hover {
+  background: var(--beige);
+  color: var(--jet-black);
+  box-shadow: 0 6px 30px rgba(245,245,220,0.5), inset 0 0 15px rgba(245,245,220,0.2);
+  transform: scale(1.05);
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Why Not Section */
+.why-not-section {
+  padding: 10rem 5%;
+  background: linear-gradient(180deg, var(--jet-black) 0%, #0a0a0a 50%, var(--jet-black) 100%);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.why-not-section::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(245,245,220,0.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.why-not-section h2 {
+  font-family: var(--font-hero);
+  font-size: 3.5rem;
+  color: var(--beige);
+  margin-bottom: 5rem;
+  letter-spacing: 5px;
+  position: relative;
+  z-index: 1;
+}
+
+.why-not-list {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.why-not-item {
+  font-size: 1.5rem;
+  color: var(--beige);
+  margin-bottom: 2.5rem;
+  padding: 1.5rem 2rem;
+  background: rgba(245,245,220,0.02);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 0.4s ease;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.why-not-item.animate {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.why-not-item:hover {
+  background: rgba(245,245,220,0.05);
+  border-left-color: var(--champagne);
+  transform: translateX(10px);
+  box-shadow: 0 5px 25px rgba(212,175,55,0.2);
+}
+
+/* Signature Technologies Section */
+.signature-tech {
+  padding: 8rem 5%;
+  background: var(--olive-black);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.signature-tech h2 {
+  font-family: var(--font-hero);
+  font-size: 3.5rem;
+  color: var(--beige);
+  margin-bottom: 4rem;
+  letter-spacing: 4px;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.tech-card {
+  background: rgba(245,245,220,0.03);
+  border: 1px solid rgba(245,245,220,0.1);
+  border-radius: 18px;
+  padding: 2.5rem 1.8rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  cursor: pointer;
+}
+
+.tech-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.1), transparent);
+  transition: left 0.8s ease;
+}
+
+.tech-card:hover::before {
+  left: 100%;
+}
+
+.tech-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(212,175,55,0.3), transparent, rgba(212,175,55,0.3));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.tech-card:hover::after {
+  opacity: 1;
+}
+
+.tech-card:hover {
+  background: rgba(245,245,220,0.06);
+  border-color: rgba(212,175,55,0.4);
+  transform: translateY(-8px);
+  box-shadow: 0 15px 45px rgba(212,175,55,0.15), 0 0 30px rgba(245,245,220,0.08);
+}
+
+.tech-card h3 {
+  font-family: var(--font-primary);
+  font-size: 1.5rem;
+  color: var(--beige);
+  margin-bottom: 1.2rem;
+  letter-spacing: 1.5px;
+  transition: color 0.3s ease;
+}
+
+.tech-card:hover h3 {
+  color: var(--gold);
+}
+
+.tech-tagline {
+  font-size: 1rem;
+  color: var(--champagne);
+  font-style: italic;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.tech-card:hover .tech-tagline {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer Section */
+.main-footer {
+  background: var(--jet-black);
+  padding: 5rem 5% 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.main-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 100%;
+  background: radial-gradient(ellipse at center top, rgba(212,175,55,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-location {
+  text-align: center;
+}
+
+.footer-location h4 {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--beige);
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.footer-location p {
+  font-size: 0.95rem;
+  color: var(--champagne);
+  opacity: 0.7;
+  font-weight: 300;
+}
+
+.footer-contact {
+  text-align: center;
+  grid-column: 1 / -1;
+  margin-top: 2rem;
+}
+
+.footer-contact h4 {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--beige);
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--champagne);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid rgba(245,245,220,0.15);
+  border-radius: 8px;
+  font-weight: 300;
+}
+
+.contact-link:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(212,175,55,0.2);
+}
+
+.contact-icon {
+  font-size: 1.1rem;
+}
+
+.subfooter {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(245,245,220,0.08);
+  color: var(--champagne);
+  opacity: 0.6;
+  font-family: var(--font-body);
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  font-weight: 300;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(80px) rotateX(-10deg);
+  transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0) rotateX(0);
+}
+
+@media(max-width:1200px) {
+  .hero h1 {font-size: 8rem;}
+  .services h2, .about h2, .countdown-section h3, .why-not-section h2 {font-size: 3.5rem;}
+}
+
+@media(max-width:768px) {
+  * {cursor: auto;}
+  #custom-cursor, #cursor-ring {display: none;}
+  
+  .nav-links {display: none;}
+  .nav-button {display: none;}
+  .nav-content {
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+  }
+  .logo-text {display: block;}
+  .menu-icon {display: block; margin: 0;}
+  .hero h1 {font-size: 4rem; letter-spacing: 4px;}
+  .hero p {font-size: 1.3rem;}
+  .services h2, .about h2, .countdown-section h3, .why-not-section h2 {font-size: 2.5rem;}
+  .service-grid {grid-template-columns: 1fr;}
+  .service-card:hover {
+    transform: none;
+  }
+  .cta-buttons {flex-direction: column; align-items: center;}
+  .extended-menu {
+    width: 85%;
+    right: -90%;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 20px;
+    padding: 2rem 0.8rem;
+  }
+  .extended-menu.active {
+    right: 7.5%;
+  }
+  .extended-menu a {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.8rem;
+  }
+  .loading-logo {font-size: 3rem;}
+  
+  #countdown {
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  
+  .count-number {
+    font-size: 3rem;
+  }
+  
+  .count-separator {
+    font-size: 2rem;
+  }
+  
+  #countdown-wrapper {
+    padding: 2.5rem 2rem;
+  }
+  
+  .waiting-list-btn, .cta-btn {
+    padding: 1rem 2.2rem;
+    font-size: 1rem;
+    width: 100%;
+    max-width: 320px;
+  }
+  
+  .why-not-item {
+    font-size: 1.2rem;
+    padding: 1.2rem 1.5rem;
+  }
+  
+  .footer-grid {
+    gap: 2rem;
+  }
+  
+  .contact-links {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .tech-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .signature-tech h2 {
+    font-size: 2.5rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="custom-cursor"></div>
+<div id="cursor-ring"></div>
+
+<div id="loading-screen"><div class="loading-logo">RSI</div></div>
+<div class="bg-orbs" id="bgOrbs"></div>
+
+<nav>
+  <div class="nav-content">
+    <div class="logo-text" onclick="goHome()">RSI</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">Vision</a></li>
+      <li><a onclick="toggleMenu()">Menu</a></li>
+    </ul>
+    <a href="https://tally.so/r/w764Qa" target="_blank" class="nav-button">Book a Meeting</a>
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+  </div>
+</nav>
+
+<div class="extended-menu" id="menu">
+  <a href="http://team.rsinternational.net/">Team</a>
+  <a href="http://client.rsinternational.net/">Clients</a>
+  <a href="http://partners.rsinternational.net/">Partners</a>
+  <a href="http://studio.rsinternational.net/" target="_blank">RSI Studio</a>
+  <a href="https://calendly.com/inquireareez/45" target="_blank">Talk with CEO</a>
+</div>
+
+<section class="hero" id="home">
+  <canvas id="bg3d"></canvas>
+  <div class="hero-content">
+    <h1>RSI ONE</h1>
+    <p>An Exclusive Software House Serving the Pinnacle of Wealth</p>
+  </div>
+</section>
+
+<section class="about reveal" id="about">
+  <canvas id="bg3d-about"></canvas>
+  <div class="about-content">
+    <h2>About RSI ONE</h2>
+    <p><strong style="color: var(--gold); font-size: 1.15rem; letter-spacing: 1px;">Parent Company: RS International (RSI)</strong></p>
+    <p style="margin-top: 2rem;">RSI ONE is the flagship elite division of RS International (RSI), exclusively tailored for the pinnacle of wealth. We craft digital empires for those who command real ones. As a luxury software house for elites, RSI ONE exists to solve the problems that come with wealth, complexity, time loss, and inefficiency through precision-built technology that saves both time and resources.</p>
+    <p style="margin-top: 2rem;">We are not just another development firm; RSI ONE is a luxury technology atelier, engineering custom ecosystems where design, intelligence, and exclusivity converge. From enterprise automation to private digital infrastructure, we build platforms that empower visionaries and corporations alike.</p>
+    <p style="margin-top: 2rem;">Currently, our focus is on launching our first SaaS before December, a Yacht and Aircraft Maintenance Management Suite. This platform will track every service cycle, send predictive maintenance alerts, and record tax and expense histories for elite clients and their management teams all through one elegant interface.</p>
+    <p style="margin-top: 2rem;">Beyond aviation and maritime intelligence, RSI ONE is also developing an Asian digital marketplace for premium software and digital assets, an ecosystem built for modern creators, investors, and innovators who think beyond borders.</p>
+    <p style="margin-top: 2rem; font-style: italic; color: var(--beige);">At RSI ONE, we don't just write code, we architect power. Because in our world, luxury isn't purchased. It's engineered.</p>
+  </div>
+</section>
+
+<section class="services reveal" id="services">
+  <h2>Our Services</h2>
+  <div class="service-grid">
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 60 L35 45 L50 40 L65 45 L80 60 L75 70 L70 75 L30 75 L25 70 Z" fill="none" stroke="#f7e7ce" stroke-width="1.5"/>
+          <path d="M50 25 L50 40" stroke="#f5f5dc" stroke-width="1.5"/>
+          <circle cx="50" cy="25" r="3" fill="#d4af37"/>
+          <path d="M30 75 Q50 85 70 75" fill="none" stroke="#f7e7ce" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>Yacht Management</h3>
+      <p>RSI ONE's Yacht Management Suite transforms traditional maritime oversight into an effortless, data-driven experience. Designed for private owners and management firms, it centralizes every operational aspect, from crew coordination and predictive maintenance to expense transparency and seasonal cost forecasting.</p>
+      <p style="margin-top: 1rem;">Every voyage, inspection, and expenditure is visualized through elegant dashboards, allowing you to command your vessel with the same precision you expect from your captain. Whether you own a single superyacht or manage an entire fleet, RSI ONE ensures you save time, preserve value, and maintain control all from one intelligent interface crafted for the elite maritime lifestyle.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 20 L70 40 L90 35 L85 50 L70 55 L50 75 L30 55 L15 50 L10 35 L30 40 Z" fill="none" stroke="#f7e7ce" stroke-width="1.5"/>
+          <path d="M50 20 L50 75" stroke="#f5f5dc" stroke-width="1.5"/>
+          <circle cx="50" cy="20" r="3" fill="#d4af37"/>
+        </svg>
+      </div>
+      <h3>Aircraft Maintenance Management</h3>
+      <p>Our Aircraft Maintenance Management System is a digital flight engineer for the modern age. Built for private aviation operators, charter houses, and discerning jet owners, RSI ONE's platform provides real-time airworthiness tracking, automated maintenance reminders, and compliance documentation, all harmonized into a cinematic control panel.</p>
+      <p style="margin-top: 1rem;">Every fuel log, inspection cycle, and part replacement is recorded and intelligently categorized, ensuring not only operational safety but also financial clarity for tax audits and ownership portfolios. The result: a seamless command center that reduces downtime, prevents costly oversights, and reinforces your aviation excellence with quiet, unshakable efficiency.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="25" fill="none" stroke="#f7e7ce" stroke-width="1.5"/>
+          <path d="M50 30 L50 50 L65 50" stroke="#f5f5dc" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="3" fill="#d4af37"/>
+          <path d="M35 20 L50 10 L65 20" fill="none" stroke="#f7e7ce" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>Fuel Intelligence</h3>
+      <p>Our upcoming Fuel Intelligence Platform will redefine how private owners and operations teams perceive energy management. Through AI-driven analytics, RSI ONE will allow users to track refueling patterns, monitor cost efficiency, and uncover optimization opportunities across all their assets: sea, air, and land.</p>
+      <p style="margin-top: 1rem;">The system will provide predictive refueling schedules, real-time cost comparisons, and sustainability insights, helping reduce waste while maximizing strategic efficiency. Launching soon, this evolution of RSI ONE's ecosystem will mark a new era where fuel management becomes an exact science, and every drop counts.</p>
+      <span class="coming-soon">COMING SOON</span>
+    </div>
+  </div>
+</section>
+
+<section class="signature-tech reveal">
+  <h2>Signature Technologies</h2>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <h3>RSI Core AI</h3>
+      <p class="tech-tagline">Where data becomes intuition.</p>
+    </div>
+    <div class="tech-card">
+      <h3>Aurum UX</h3>
+      <p class="tech-tagline">Experiences crafted in gold, designed for gods.</p>
+    </div>
+    <div class="tech-card">
+      <h3>Echelon Sync</h3>
+      <p class="tech-tagline">Seamless harmony across empires.</p>
+    </div>
+    <div class="tech-card">
+      <h3>VaultNet</h3>
+      <p class="tech-tagline">Security that guards legacies.</p>
+    </div>
+  </div>
+</section>
+
+<section class="countdown-section reveal">
+  <canvas id="bg3d-footer"></canvas>
+  <div class="countdown-content">
+    <h3>Join the RSI ONE Network</h3>
+    <div id="countdown-wrapper">
+      <div id="countdown"></div>
+      <a href="https://tally.so/r/w764Qa" target="_blank" class="waiting-list-btn">
+        <span>Join Waiting List</span>
+      </a>
+    </div>
+    <div class="cta-buttons">
+      <a href="https://tally.so/r/w764Qa" target="_blank" class="cta-btn"><span>Book a Meeting</span></a>
+      <a href="https://tally.so/r/mKd8bX" target="_blank" class="cta-btn"><span>Become a Partner</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="why-not-section reveal">
+  <h2>Why You Shouldn't Choose RSI ONE</h2>
+  <div class="why-not-list">
+    <div class="why-not-item">If your time isn't worth more than money.</div>
+    <div class="why-not-item">If you enjoy chasing managers for maintenance cycles.</div>
+    <div class="why-not-item">If your team worships spreadsheets.</div>
+    <div class="why-not-item">If you want to resist the revolution.</div>
+    <div class="why-not-item">If you dislike authority or automation.</div>
+    <div class="why-not-item">If you prefer chaos over clarity.</div>
+  </div>
+</section>
+
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-location">
+        <h4>Canada</h4>
+        <p>Toronto, Ontario</p>
+      </div>
+      <div class="footer-location">
+        <h4>Pakistan</h4>
+        <p>Sargodha, Punjab</p>
+      </div>
+    </div>
+    
+    <div class="footer-contact">
+      <h4>Connect With Us</h4>
+      <div class="contact-links">
+        <a href="mailto:team@RSInternational.net" class="contact-link">
+          <span class="contact-icon">📧</span>
+          <span>Email</span>
+        </a>
+        <a href="https://linkedin.com" target="_blank" class="contact-link">
+          <span class="contact-icon">🔗</span>
+          <span>LinkedIn</span>
+        </a>
+        <a href="tel:+14379945030" class="contact-link">
+          <span class="contact-icon">📞</span>
+          <span>+1 (437) 994-5030</span>
+        </a>
+      </div>
+    </div>
+    
+    <div class="subfooter">
+      <p>© 2025 RS International, Engineered for Eternity.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Custom Cursor
+const cursor = document.getElementById('custom-cursor');
+const cursorRing = document.getElementById('cursor-ring');
+
+let mouseX = 0, mouseY = 0;
+let cursorX = 0, cursorY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function animateCursor() {
+  cursorX += (mouseX - cursorX) * 0.2;
+  cursorY += (mouseY - cursorY) * 0.2;
+  ringX += (mouseX - ringX) * 0.1;
+  ringY += (mouseY - ringY) * 0.1;
+  
+  cursor.style.transform = `translate(${cursorX - 10}px, ${cursorY - 10}px)`;
+  cursorRing.style.transform = `translate(${ringX - 20}px, ${ringY - 20}px)`;
+  
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Loading Screen
+window.addEventListener('load', () => {
+  const loadingScreen = document.getElementById('loading-screen');
+  
+  setTimeout(() => {
+    loadingScreen.classList.add('fade-out');
+  }, 1500);
+  
+  setTimeout(() => {
+    loadingScreen.style.display = 'none';
+  }, 3000);
+});
+
+// Background Orbs
+function createOrbs() {
+  const container = document.getElementById('bgOrbs');
+  for (let i = 0; i < 15; i++) {
+    const orb = document.createElement('div');
+    orb.className = 'orb';
+    orb.style.width = Math.random() * 250 + 100 + 'px';
+    orb.style.height = orb.style.width;
+    orb.style.left = Math.random() * 100 + '%';
+    orb.style.animationDuration = Math.random() * 30 + 20 + 's';
+    orb.style.animationDelay = Math.random() * 5 + 's';
+    container.appendChild(orb);
+  }
+}
+createOrbs();
+
+// Menu Toggle
+function toggleMenu() {
+  document.getElementById('menu').classList.toggle('active');
+}
+
+document.querySelectorAll('.extended-menu a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('menu').classList.remove('active');
+  });
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.getElementById('menu').classList.remove('active');
+  }
+});
+
+function goHome() {
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// Smooth Scroll
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const targetId = link.getAttribute('href').substring(1);
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+  });
+});
+
+// Countdown Timer
+let target = new Date();
+target.setDate(target.getDate() + 30);
+let previousValues = {days: -1, hours: -1, minutes: -1, seconds: -1};
+
+function updateCountdown() {
+  let now = Date.now();
+  let diff = target - now;
+  
+  if (diff <= 0) {
+    document.getElementById('countdown').innerHTML = `<div class="count-segment"><span class="count-number">Launch Time!</span></div>`;
+    return;
+  }
+  
+  let days = Math.floor(diff / 86400000);
+  let hours = Math.floor(diff / 3600000) % 24;
+  let minutes = Math.floor(diff / 60000) % 60;
+  let seconds = Math.floor(diff / 1000) % 60;
+  
+  let daysChanged = previousValues.days !== days;
+  let hoursChanged = previousValues.hours !== hours;
+  let minutesChanged = previousValues.minutes !== minutes;
+  let secondsChanged = previousValues.seconds !== seconds;
+  
+  document.getElementById('countdown').innerHTML = `
+    <div class="count-segment">
+      <span class="count-number ${daysChanged ? 'flip' : ''}">${days}</span>
+      <span class="count-label">Days</span>
+    </div>
+    <span class="count-separator">:</span>
+    <div class="count-segment">
+      <span class="count-number ${hoursChanged ? 'flip' : ''}">${hours.toString().padStart(2, '0')}</span>
+      <span class="count-label">Hours</span>
+    </div>
+    <span class="count-separator">:</span>
+    <div class="count-segment">
+      <span class="count-number ${minutesChanged ? 'flip' : ''}">${minutes.toString().padStart(2, '0')}</span>
+      <span class="count-label">Minutes</span>
+    </div>
+    <span class="count-separator">:</span>
+    <div class="count-segment">
+      <span class="count-number ${secondsChanged ? 'flip' : ''}">${seconds.toString().padStart(2, '0')}</span>
+      <span class="count-label">Seconds</span>
+    </div>
+  `;
+  
+  previousValues = {days, hours, minutes, seconds};
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Reveal on Scroll
+function revealOnScroll() {
+  document.querySelectorAll('.reveal').forEach(el => {
+    const windowHeight = window.innerHeight;
+    const elementTop = el.getBoundingClientRect().top;
+    if (elementTop < windowHeight - 150) el.classList.add('active');
+  });
+  
+  document.querySelectorAll('.why-not-item').forEach((item, index) => {
+    const windowHeight = window.innerHeight;
+    const elementTop = item.getBoundingClientRect().top;
+    if (elementTop < windowHeight - 100) {
+      setTimeout(() => {
+        item.classList.add('animate');
+      }, index * 150);
+    }
+  });
+}
+window.addEventListener('scroll', revealOnScroll);
+revealOnScroll();
+
+// Service Card 3D Effect
+document.querySelectorAll('.service-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    if (window.innerWidth > 768) {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = (y - centerY) / 150;
+      const rotateY = (centerX - x) / 150;
+      card.style.transform = `perspective(1000px) rotateY(${rotateY}deg) rotateX(${rotateX}deg) translateY(-8px)`;
+    }
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// Three.js Hero Background
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('bg3d'), alpha: true});
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+const starsGeometry = new THREE.BufferGeometry();
+const positions = new Float32Array(1000 * 3);
+for (let i = 0; i < 1000; i++) {
+  positions[i * 3] = (Math.random() - 0.5) * 2000;
+  positions[i * 3 + 1] = (Math.random() - 0.5) * 2000;
+  positions[i * 3 + 2] = -Math.random() * 2000;
+}
+starsGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+const starMaterial = new THREE.PointsMaterial({color: 0xf5f5dc, size: 2.2, transparent: true, opacity: 1});
+const stars = new THREE.Points(starsGeometry, starMaterial);
+scene.add(stars);
+camera.position.z = 5;
+
+let mouse3DX = 0, mouse3DY = 0;
+document.addEventListener('mousemove', (e) => {
+  mouse3DX = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse3DY = -(e.clientY / window.innerHeight) * 2 + 1;
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  stars.rotation.y += 0.0003;
+  stars.rotation.x += 0.0001;
+  camera.position.x += (mouse3DX * 0.5 - camera.position.x) * 0.05;
+  camera.position.y += (mouse3DY * 0.5 - camera.position.y) * 0.05;
+  camera.lookAt(scene.position);
+  renderer.render(scene, camera);
+}
+animate();
+
+// Three.js About Background
+const sceneAbout = new THREE.Scene();
+const cameraAbout = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const rendererAbout = new THREE.WebGLRenderer({canvas: document.getElementById('bg3d-about'), alpha: true});
+rendererAbout.setSize(window.innerWidth, window.innerHeight);
+
+const starsGeometryAbout = new THREE.BufferGeometry();
+const positionsAbout = new Float32Array(800 * 3);
+for (let i = 0; i < 800; i++) {
+  positionsAbout[i * 3] = (Math.random() - 0.5) * 2000;
+  positionsAbout[i * 3 + 1] = (Math.random() - 0.5) * 2000;
+  positionsAbout[i * 3 + 2] = -Math.random() * 2000;
+}
+starsGeometryAbout.setAttribute('position', new THREE.BufferAttribute(positionsAbout, 3));
+const starMaterialAbout = new THREE.PointsMaterial({color: 0xf5f5dc, size: 1.8, transparent: true, opacity: 0.8});
+const starsAbout = new THREE.Points(starsGeometryAbout, starMaterialAbout);
+sceneAbout.add(starsAbout);
+cameraAbout.position.z = 5;
+
+function animateAbout() {
+  requestAnimationFrame(animateAbout);
+  starsAbout.rotation.y += 0.0002;
+  starsAbout.rotation.x += 0.00005;
+  cameraAbout.position.x += (mouse3DX * 0.3 - cameraAbout.position.x) * 0.03;
+  cameraAbout.position.y += (mouse3DY * 0.3 - cameraAbout.position.y) * 0.03;
+  cameraAbout.lookAt(sceneAbout.position);
+  rendererAbout.render(sceneAbout, cameraAbout);
+}
+animateAbout();
+
+// Three.js Footer Background
+const sceneFooter = new THREE.Scene();
+const cameraFooter = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const rendererFooter = new THREE.WebGLRenderer({canvas: document.getElementById('bg3d-footer'), alpha: true});
+rendererFooter.setSize(window.innerWidth, window.innerHeight);
+
+const starsGeometryFooter = new THREE.BufferGeometry();
+const positionsFooter = new Float32Array(900 * 3);
+for (let i = 0; i < 900; i++) {
+  positionsFooter[i * 3] = (Math.random() - 0.5) * 2000;
+  positionsFooter[i * 3 + 1] = (Math.random() - 0.5) * 2000;
+  positionsFooter[i * 3 + 2] = -Math.random() * 2000;
+}
+starsGeometryFooter.setAttribute('position', new THREE.BufferAttribute(positionsFooter, 3));
+const starMaterialFooter = new THREE.PointsMaterial({color: 0xf5f5dc, size: 2, transparent: true, opacity: 0.9});
+const starsFooter = new THREE.Points(starsGeometryFooter, starMaterialFooter);
+sceneFooter.add(starsFooter);
+cameraFooter.position.z = 5;
+
+function animateFooter() {
+  requestAnimationFrame(animateFooter);
+  starsFooter.rotation.y += 0.00025;
+  starsFooter.rotation.x += 0.0001;
+  cameraFooter.position.x += (mouse3DX * 0.4 - cameraFooter.position.x) * 0.04;
+  cameraFooter.position.y += (mouse3DY * 0.4 - cameraFooter.position.y) * 0.04;
+  cameraFooter.lookAt(sceneFooter.position);
+  rendererFooter.render(sceneFooter, cameraFooter);
+}
+animateFooter();
+
+// Resize Handler
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  
+  cameraAbout.aspect = window.innerWidth / window.innerHeight;
+  cameraAbout.updateProjectionMatrix();
+  rendererAbout.setSize(window.innerWidth, window.innerHeight);
+  
+  cameraFooter.aspect = window.innerWidth / window.innerHeight;
+  cameraFooter.updateProjectionMatrix();
+  rendererFooter.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>

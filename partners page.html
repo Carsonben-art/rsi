@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partnership with Purpose | RSI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Norwester';
+  src: url('https://fonts.cdnfonts.com/s/14965/norwester.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tschichold';
+  src: url('https://fonts.cdnfonts.com/s/93805/BNExuberantATPTschichold.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --jet-black: #000000;
+  --olive-black: #0d0d0d;
+  --beige: #f5f5dc;
+  --champagne: #f7e7ce;
+  --gold: #d4af37;
+  --font-primary: 'Norwester', sans-serif;
+  --font-hero: 'Tschichold', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box;
+  cursor: none;
+}
+
+body, html {
+  background: var(--jet-black); 
+  color: var(--champagne); 
+  font-family: var(--font-body); 
+  overflow-x: hidden; 
+  scroll-behavior: smooth;
+}
+
+/* Custom Cursor - Exact from RSI ONE */
+#custom-cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--beige);
+  pointer-events: none;
+  z-index: 10001;
+  transition: transform 0.15s ease, opacity 0.3s ease;
+  opacity: 0;
+  mix-blend-mode: difference;
+}
+
+#cursor-ring {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transition: transform 0.2s ease, width 0.3s ease, height 0.3s ease;
+  opacity: 0;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+body:hover #custom-cursor,
+body:hover #cursor-ring {
+  opacity: 1;
+}
+
+/* Floating Orbs */
+.bg-orbs {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; overflow: hidden;
+}
+.orb {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,245,220,0.12), transparent);
+  animation: floatOrb linear infinite; opacity: 0;
+}
+@keyframes floatOrb {
+  0% {transform: translateY(100vh) scale(0); opacity: 0;}
+  10% {opacity: 0.5;}
+  90% {opacity: 0.5;}
+  100% {transform: translateY(-10vh) translateX(100px) scale(1); opacity: 0;}
+}
+
+/* Navigation */
+nav {
+  position: fixed; top: 30px; left: 50%; transform: translateX(-50%);
+  z-index: 1000; width: 92%; max-width: 1300px;
+  transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  animation: navFloat 4s ease-in-out infinite;
+}
+@keyframes navFloat {
+  0%, 100% {transform: translateX(-50%) translateY(0);}
+  50% {transform: translateX(-50%) translateY(-8px);}
+}
+.nav-content {
+  background: rgba(0,0,0,0.7); 
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(245,245,220,0.15);
+  border-radius: 35px;
+  padding: 1rem 2.5rem; 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+  box-shadow: 0 0 25px rgba(245,245,220,0.2), 0 8px 32px rgba(0,0,0,0.3);
+  transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+nav:hover .nav-content {
+  box-shadow: 0 0 40px rgba(245,245,220,0.35), 0 12px 40px rgba(0,0,0,0.4);
+  transform: scale(1.02);
+}
+.logo-text {
+  font-family: var(--font-hero); 
+  color: var(--beige);
+  font-size: 1.8rem; 
+  letter-spacing: 6px; 
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  padding-bottom: 5px;
+}
+.logo-text::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: translateX(-50%);
+  transition: width 0.4s ease;
+  box-shadow: 0 0 10px var(--gold);
+}
+.logo-text:hover::after {
+  width: 100%;
+}
+.nav-links {
+  list-style: none; 
+  display: flex; 
+  gap: 2.5rem; 
+  align-items: center;
+}
+.nav-links a {
+  color: var(--beige); 
+  text-decoration: none; 
+  font-weight: 600;
+  font-size: 0.95rem; 
+  font-family: var(--font-primary);
+  letter-spacing: 1px;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.nav-links a:hover {
+  color: var(--jet-black);
+  background: var(--beige);
+  transform: translateY(-2px);
+}
+.nav-button {
+  background: var(--champagne); 
+  color: var(--jet-black);
+  padding: 0.7rem 1.8rem; 
+  border-radius: 12px; 
+  text-decoration: none;
+  font-family: var(--font-primary); 
+  font-weight: 600; 
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(247,231,206,0.2);
+  cursor: pointer;
+}
+.nav-button:hover {
+  background: var(--beige); 
+  box-shadow: 0 6px 25px rgba(245,245,220,0.5);
+  transform: scale(1.05);
+}
+.menu-icon {
+  display: none; 
+  color: var(--beige); 
+  font-size: 1.8rem; 
+  cursor: pointer;
+}
+
+/* Extended Menu */
+.extended-menu {
+  position: fixed; 
+  top: 50%;
+  right: -220px; 
+  width: 200px;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.75); 
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(245,245,220,0.15);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+  transition: right 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  display: flex; 
+  flex-direction: column; 
+  padding: 2rem 1rem;
+  z-index: 999;
+}
+.extended-menu.active {right: 20px;}
+.extended-menu a {
+  color: var(--beige); 
+  text-decoration: none; 
+  font-size: 0.9rem;
+  margin-bottom: 1.2rem; 
+  padding: 0.6rem 1rem; 
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  letter-spacing: 1px;
+  opacity: 0;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.extended-menu.active a {
+  opacity: 1;
+  animation: fadeInMenuItemRight 0.5s forwards;
+}
+.extended-menu a:nth-child(1) {animation-delay: 0.05s;}
+.extended-menu a:nth-child(2) {animation-delay: 0.1s;}
+.extended-menu a:nth-child(3) {animation-delay: 0.15s;}
+.extended-menu a:nth-child(4) {animation-delay: 0.2s;}
+.extended-menu a:nth-child(5) {animation-delay: 0.25s;}
+@keyframes fadeInMenuItemRight {
+  from {opacity: 0; transform: translateX(20px);}
+  to {opacity: 1; transform: translateX(0);}
+}
+.extended-menu a:hover {
+  color: var(--jet-black); 
+  background: var(--beige);
+}
+.extended-menu a.active-page {
+  background: rgba(212,175,55,0.15);
+  border: 1px solid rgba(212,175,55,0.3);
+  color: var(--gold);
+}
+
+/* Hero Section */
+.hero-partners {
+  position: relative; 
+  width: 100%; 
+  height: 120vh; 
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#bg3d-hero {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0.6;
+}
+.hero-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.7) 100%);
+  z-index: 1;
+}
+.hero-content {
+  position: relative; 
+  z-index: 2; 
+  text-align: center;
+  opacity: 0;
+  animation: heroFadeIn 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: 0.5s;
+  max-width: 1100px;
+  padding: 0 5%;
+}
+@keyframes heroFadeIn {
+  from {opacity: 0; transform: translateY(60px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+.hero-content h1 {
+  font-family: var(--font-primary); 
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  color: var(--beige);
+  letter-spacing: 8px;
+  margin-bottom: 2.5rem;
+  position: relative;
+  padding-bottom: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 400;
+}
+.hero-content h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: translateX(-50%);
+  box-shadow: 0 0 15px var(--gold);
+  transition: width 0.4s ease;
+}
+.hero-content h1:hover::after {
+  width: 40%;
+}
+.hero-content p {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  color: var(--champagne);
+  letter-spacing: 1.5px;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-cta {
+  background: var(--champagne);
+  color: var(--jet-black);
+  padding: 1.2rem 2.8rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  font-family: var(--font-primary);
+  cursor: pointer;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 4px 20px rgba(247,231,206,0.25);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+  animation: ctaPulse 2s ease-in-out 3s;
+}
+@keyframes ctaPulse {
+  0%, 100% {transform: scale(1);}
+  50% {transform: scale(1.05); box-shadow: 0 8px 40px rgba(247,231,206,0.5);}
+}
+.hero-cta::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: var(--beige);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+}
+.hero-cta:hover::before {
+  width: 400px;
+  height: 400px;
+}
+.hero-cta span {
+  position: relative;
+  z-index: 1;
+}
+.hero-cta:hover {
+  box-shadow: 0 8px 40px rgba(245,245,220,0.5);
+  transform: scale(1.05);
+}
+
+/* Compatible Partners Section */
+.compatible-section {
+  position: relative;
+  padding: 10rem 5%;
+  background: var(--olive-black);
+  overflow: hidden;
+}
+#bg3d-compatible {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0.5;
+}
+.compatible-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.section-intro {
+  text-align: center;
+  margin-bottom: 6rem;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.section-intro.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.section-intro h2 {
+  font-family: var(--font-primary);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  color: var(--beige);
+  letter-spacing: 5px;
+  margin-bottom: 2rem;
+  font-weight: 400;
+}
+.section-intro-quote {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--champagne);
+  font-style: italic;
+  max-width: 900px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+.partner-card {
+  background: rgba(245,245,220,0.04);
+  border: 1px solid rgba(245,245,220,0.12);
+  border-radius: 25px;
+  padding: 3rem 2.5rem;
+  transition: all 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(60px);
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+.partner-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(245,245,220,0.12) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.partner-card:hover::before {
+  opacity: 1;
+}
+.partner-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
+  transform: skewX(-25deg);
+  transition: left 0.8s ease;
+}
+.partner-card:hover::after {
+  left: 130%;
+}
+.partner-card.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.partner-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 20px 50px rgba(245,245,220,0.25);
+  border-color: rgba(245,245,220,0.3);
+  background: rgba(245,245,220,0.06);
+}
+.partner-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 2rem;
+  filter: drop-shadow(0 0 15px rgba(245,245,220,0.4));
+}
+.partner-icon svg {
+  width: 100%;
+  height: 100%;
+}
+.partner-card h3 {
+  font-family: var(--font-primary);
+  font-size: 1.5rem;
+  color: var(--beige);
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 400;
+}
+.partner-card p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--champagne);
+  opacity: 0.9;
+  text-align: center;
+}
+.closing-line {
+  text-align: center;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  color: var(--gold);
+  font-style: italic;
+  max-width: 900px;
+  margin: 4rem auto 0;
+  letter-spacing: 1px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.closing-line.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Enterprise Section */
+.enterprise-section {
+  position: relative;
+  padding: 10rem 5%;
+  background: linear-gradient(180deg, #000000 0%, #0d0d0d 100%);
+  overflow: hidden;
+}
+#bg3d-enterprise {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0.4;
+}
+.enterprise-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.enterprise-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.enterprise-header.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.enterprise-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+}
+.enterprise-header h2 {
+  font-family: var(--font-primary);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--beige);
+  letter-spacing: 4px;
+  margin-bottom: 2rem;
+  font-weight: 400;
+}
+.enterprise-desc {
+  max-width: 1000px;
+  margin: 0 auto 3rem;
+  font-size: 1.15rem;
+  line-height: 2;
+  color: var(--champagne);
+  opacity: 0.95;
+  text-align: center;
+}
+.enterprise-desc strong {
+  color: var(--beige);
+}
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin: 4rem 0;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1.2s cubic-bezier(0.77, 0, 0.175, 1) 0.2s;
+}
+.benefits-grid.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.benefit-item {
+  background: rgba(245,245,220,0.05);
+  border: 1px solid rgba(245,245,220,0.15);
+  border-radius: 15px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+.benefit-item::before {
+  content: '✓';
+  display: block;
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 2;
+}
+.benefit-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
+  transform: skewX(-25deg);
+  transition: left 0.8s ease;
+  z-index: 1;
+}
+.benefit-item:hover::after {
+  left: 130%;
+}
+.benefit-item:hover {
+  background: rgba(245,245,220,0.08);
+  border-color: rgba(245,245,220,0.4);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(245,245,220,0.2);
+}
+.benefit-item p {
+  font-size: 1.05rem;
+  color: var(--champagne);
+  line-height: 1.6;
+  position: relative;
+  z-index: 2;
+}
+.enterprise-note {
+  background: rgba(212,175,55,0.08);
+  border-left: 4px solid var(--gold);
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  margin: 4rem 0;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1.2s cubic-bezier(0.77, 0, 0.175, 1) 0.4s;
+}
+.enterprise-note.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.enterprise-note p {
+  font-size: 1.1rem;
+  color: var(--champagne);
+  line-height: 1.8;
+  font-style: italic;
+}
+.enterprise-cta-wrapper {
+  text-align: center;
+  margin-top: 4rem;
+}
+
+/* Countdown Section */
+.countdown-section {
+  position: relative;
+  padding: 10rem 5%;
+  background: var(--jet-black);
+  overflow: hidden;
+}
+#bg3d-countdown {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0.5;
+}
+.countdown-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.countdown-intro {
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  color: var(--beige);
+  font-family: var(--font-primary);
+  letter-spacing: 2px;
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+  font-weight: 400;
+}
+.countdown-intro.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+#countdown-wrapper {
+  background: rgba(245, 245, 220, 0.06);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 4rem 3rem;
+  box-shadow: 0 0 40px rgba(245, 245, 220, 0.15);
+  transition: all 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+  border: 1.5px solid rgba(245, 245, 220, 0.15);
+  opacity: 0;
+  transform: translateY(60px) scale(0.95);
+}
+#countdown-wrapper.reveal-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+#countdown-wrapper:hover {
+  box-shadow: 0 0 60px rgba(245, 245, 220, 0.3);
+  border-color: rgba(245, 245, 220, 0.25);
+}
+#countdown {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+}
+.count-segment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.count-number {
+  font-family: var(--font-primary);
+  font-size: 4rem;
+  color: var(--beige);
+  font-weight: 400;
+  letter-spacing: 3px;
+  filter: drop-shadow(0 0 12px rgba(245, 245, 220, 0.4));
+  animation: digitPulse 3s ease-in-out infinite;
+}
+@keyframes digitPulse {
+  0%, 100% {opacity: 1;}
+  50% {opacity: 0.85;}
+}
+.count-number.flip {
+  animation: flipDigit 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+@keyframes flipDigit {
+  0% {transform: rotateX(0deg); opacity: 1;}
+  50% {transform: rotateX(90deg); opacity: 0.5;}
+  100% {transform: rotateX(0deg); opacity: 1;}
+}
+.count-label {
+  font-size: 0.8rem;
+  color: var(--champagne);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.75;
+  font-weight: 600;
+}
+.count-separator {
+  font-size: 2.5rem;
+  color: var(--beige);
+  opacity: 0.6;
+  animation: blinkDot 2s ease-in-out infinite;
+}
+@keyframes blinkDot {
+  0%, 100% {opacity: 0.6;}
+  50% {opacity: 0.3;}
+}
+.countdown-subtext {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  color: var(--champagne);
+  margin-bottom: 3rem;
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+.final-cta {
+  background: var(--champagne);
+  color: var(--jet-black);
+  padding: 1.3rem 3rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.2rem;
+  font-family: var(--font-primary);
+  cursor: pointer;
+  letter-spacing: 2px;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 4px 20px rgba(247,231,206,0.3);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.final-cta::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: var(--beige);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+}
+.final-cta:hover::before {
+  width: 500px;
+  height: 500px;
+}
+.final-cta span {
+  position: relative;
+  z-index: 1;
+}
+.final-cta:hover {
+  box-shadow: 0 8px 40px rgba(245,245,220,0.6);
+  transform: scale(1.08);
+}
+
+/* Footer */
+.footer-copyright {
+  background: #000;
+  padding: 2.5rem;
+  text-align: center;
+  color: var(--champagne);
+  opacity: 0.7;
+  font-family: var(--font-primary);
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+  * {cursor: auto;}
+  #custom-cursor, #cursor-ring {display: none;}
+  
+  .nav-links {display: none;}
+  .nav-button {display: none;}
+  .menu-icon {display: block;}
+  .extended-menu {width: 85%; right: -90%;}
+  .extended-menu.active {right: 7.5%;}
+  .partner-grid {grid-template-columns: 1fr;}
+  .benefits-grid {grid-template-columns: 1fr;}
+  #countdown {gap: 1.5rem; flex-wrap: wrap;}
+  .count-number {font-size: 3rem;}
+  #countdown-wrapper {padding: 2.5rem 2rem;}
+  .hero-cta, .final-cta {width: 100%; max-width: 320px;}
+  
+  .partner-card:hover,
+  .benefit-item:hover {
+    transform: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="custom-cursor"></div>
+<div id="cursor-ring"></div>
+<div class="bg-orbs" id="bgOrbs"></div>
+
+<nav>
+  <div class="nav-content">
+    <div class="logo-text" onclick="window.location.href='index.html'">RSI</div>
+    <ul class="nav-links">
+      <li><a href="http://one.rsinternational.net/#home">Home</a></li>
+      <li><a href="http://one.rsinternational.net/#services">Services</a></li>
+      <li><a href="http://one.rsinternational.net/#about">Vision</a></li>
+      <li><a onclick="toggleMenu()">Menu</a></li>
+    </ul>
+    <a href="https://tally.so/r/w764Qa" target="_blank" class="nav-button">Book a Meeting</a>
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+  </div>
+</nav>
+
+<div class="extended-menu" id="menu">
+  <a href="http://team.rsinternational.net/">Team</a>
+  <a href="http://partners.rsinternational.net/" class="active-page">Partners</a>
+  <a href="http://client.rsinternational.net/">Clients</a>
+  <a href="http://studio.rsinternational.net/" target="_blank">RSI Studio</a>
+  <a href="https://calendly.com/inquireareez/45" target="_blank">Talk with CEO</a>
+</div>
+
+<section class="hero-partners">
+  <canvas id="bg3d-hero"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Partner with RSI</h1>
+    <p>Where Innovation Meets Legacy. We collaborate with the world's most refined firms, uniting technology, precision, and discretion to redefine maintenance intelligence for the elite.</p>
+    <a href="#enterprise" class="hero-cta"><span>Get Your Enterprise Plan</span></a>
+  </div>
+</section>
+
+<section class="compatible-section">
+  <canvas id="bg3d-compatible"></canvas>
+  <div class="compatible-content">
+    <div class="section-intro">
+      <h2>Who's Compatible to Be Our Partner</h2>
+      <p class="section-intro-quote">"RSI partnerships are designed for those who already serve the top one percent, those who value refinement, reliability, and reputation."</p>
+    </div>
+
+    <div class="partner-grid">
+      <div class="partner-card">
+        <div class="partner-icon">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="30" width="60" height="40" fill="none" stroke="#f7e7ce" stroke-width="2" rx="5"/>
+            <path d="M30 50 L45 50 M55 50 L70 50 M30 60 L70 60" stroke="#f5f5dc" stroke-width="2"/>
+            <circle cx="50" cy="20" r="8" fill="none" stroke="#d4af37" stroke-width="2"/>
+            <path d="M50 28 L50 30" stroke="#d4af37" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>High-End Maintenance Firms</h3>
+        <p>Specialists maintaining private jets and superyachts. RSI enables them to move from reactive to predictive service, automating maintenance with data and intelligence.</p>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-icon">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 20 L70 40 L90 35 L85 50 L70 55 L50 75 L30 55 L15 50 L10 35 L30 40 Z" fill="none" stroke="#f7e7ce" stroke-width="2"/>
+            <path d="M50 20 L50 75" stroke="#f5f5dc" stroke-width="2"/>
+            <circle cx="50" cy="20" r="4" fill="#d4af37"/>
+          </svg>
+        </div>
+        <h3>Aviation Management Companies</h3>
+        <p>Jet operators and flight service firms managing assets for UHNW clients. RSI's dashboard introduces live maintenance insights, usage tracking, and proactive notifications.</p>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-icon">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 50 L35 45 L50 40 L65 45 L70 50 L65 55 L35 55 Z" fill="none" stroke="#f7e7ce" stroke-width="2"/>
+            <path d="M50 25 L50 40" stroke="#f5f5dc" stroke-width="2"/>
+            <circle cx="50" cy="25" r="3" fill="#d4af37"/>
+            <path d="M35 55 Q50 65 65 55" fill="none" stroke="#f7e7ce" stroke-width="2"/>
+            <circle cx="30" cy="70" r="5" fill="none" stroke="#f5f5dc" stroke-width="1.5"/>
+            <circle cx="70" cy="70" r="5" fill="none" stroke="#f5f5dc" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3>Boutique & Family-Owned Houses</h3>
+        <p>Trusted small firms managing elite clients. RSI gives them enterprise-grade tools without losing their personal luxury service touch.</p>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-icon">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="30" fill="none" stroke="#f7e7ce" stroke-width="2"/>
+            <path d="M35 50 L50 35 L65 50 L50 65 Z" fill="none" stroke="#d4af37" stroke-width="2"/>
+            <circle cx="50" cy="50" r="5" fill="#f5f5dc"/>
+            <path d="M50 20 L50 30 M50 70 L50 80 M20 50 L30 50 M70 50 L80 50" stroke="#f7e7ce" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3>Luxury Enterprises & Tech Integrators</h3>
+        <p>Organizations already serving billionaires, from digital management to AI advisory, now able to adopt RSI's AI suite to modernize operations and scale intelligence.</p>
+      </div>
+    </div>
+
+    <p class="closing-line">"Our partners aren't vendors, they're visionaries shaping the future of asset intelligence."</p>
+  </div>
+</section>
+
+<section class="enterprise-section" id="enterprise">
+  <canvas id="bg3d-enterprise"></canvas>
+  <div class="enterprise-content">
+    <div class="enterprise-header">
+      <div class="enterprise-icon">⚙️</div>
+      <h2>Enterprise Program</h2>
+      <p style="font-size: 1.2rem; color: var(--gold); letter-spacing: 1.5px; margin-bottom: 2rem;">Built for Those Who Serve the World's Wealthiest</p>
+    </div>
+
+    <div class="enterprise-desc">
+      <p><strong>RSI crafts enterprise-level dashboards</strong> tailored to manage anywhere from 10 to 1,000 aircraft and yacht assets, powered by a world-class AI system that learns, predicts, and automates every step of maintenance and reporting.</p>
+    </div>
+
+    <div class="enterprise-desc">
+      <p>Each partnership includes a dedicated, custom environment: your clients' assets, data, and analytics under your brand, managed through RSI's infrastructure. Our pricing and plans are highly customizable, ensuring <strong>generous markup potential</strong> for enterprises reselling RSI under their own ecosystem.</p>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <p>Custom white-label RSI Suite</p>
+      </div>
+      <div class="benefit-item">
+        <p>Predictive AI analytics for all assets</p>
+      </div>
+      <div class="benefit-item">
+        <p>Role-based dashboards and access control</p>
+      </div>
+      <div class="benefit-item">
+        <p>Expense tracking and maintenance notifications</p>
+      </div>
+      <div class="benefit-item">
+        <p>Fueling and tax record integration (future-ready)</p>
+      </div>
+      <div class="benefit-item">
+        <p>Enterprise-class data privacy and encryption</p>
+      </div>
+      <div class="benefit-item">
+        <p>24/7 technical support & performance scaling</p>
+      </div>
+      <div class="benefit-item">
+        <p>Dedicated account management</p>
+      </div>
+    </div>
+
+    <div class="enterprise-note">
+      <p>"Every RSI enterprise partnership is designed for longevity, with scalability, privacy, and profitability at its core."</p>
+    </div>
+
+    <div class="enterprise-cta-wrapper">
+      <a href="https://tally.so/r/mKd8bX" target="_blank" class="hero-cta"><span>Get Your Enterprise Plan</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="countdown-section">
+  <canvas id="bg3d-countdown"></canvas>
+  <div class="countdown-content">
+    <p class="countdown-intro">Enrollment for RSI's Private Partner Program closes soon.</p>
+    
+    <div id="countdown-wrapper">
+      <div id="countdown"></div>
+      <p class="countdown-subtext">Join the world's first elite AI ecosystem, crafted for the ultra-wealthy, designed for those who serve them.</p>
+      <a href="https://tally.so/r/mKd8bX" target="_blank" class="final-cta">
+        <span>Let's Be Partners</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-copyright">
+  <p>© 2025 RSI. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Custom Cursor - Exact from RSI ONE
+const cursor = document.getElementById('custom-cursor');
+const cursorRing = document.getElementById('cursor-ring');
+
+let mouseX = 0, mouseY = 0;
+let cursorX = 0, cursorY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function animateCursor() {
+  cursorX += (mouseX - cursorX) * 0.2;
+  cursorY += (mouseY - cursorY) * 0.2;
+  ringX += (mouseX - ringX) * 0.1;
+  ringY += (mouseY - ringY) * 0.1;
+  
+  cursor.style.transform = `translate(${cursorX - 10}px, ${cursorY - 10}px)`;
+  cursorRing.style.transform = `translate(${ringX - 20}px, ${ringY - 20}px)`;
+  
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Background Orbs
+function createOrbs() {
+  const container = document.getElementById('bgOrbs');
+  for (let i = 0; i < 15; i++) {
+    const orb = document.createElement('div');
+    orb.className = 'orb';
+    const size = Math.random() * 250 + 100;
+    orb.style.width = size + 'px';
+    orb.style.height = size + 'px';
+    orb.style.left = Math.random() * 100 + '%';
+    orb.style.animationDuration = (Math.random() * 30 + 20) + 's';
+    orb.style.animationDelay = (Math.random() * 5) + 's';
+    container.appendChild(orb);
+  }
+}
+createOrbs();
+
+// Menu Toggle
+function toggleMenu() {
+  document.getElementById('menu').classList.toggle('active');
+}
+
+document.querySelectorAll('.extended-menu a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('menu').classList.remove('active');
+  });
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.getElementById('menu').classList.remove('active');
+  }
+});
+
+// Smooth Scroll
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const targetId = link.getAttribute('href').substring(1);
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+  });
+});
+
+let mouse3DX = 0, mouse3DY = 0;
+document.addEventListener('mousemove', (e) => {
+  mouse3DX = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse3DY = -(e.clientY / window.innerHeight) * 2 + 1;
+});
+
+// Three.js Hero Starfield
+const sceneHero = new THREE.Scene();
+const cameraHero = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const rendererHero = new THREE.WebGLRenderer({canvas: document.getElementById('bg3d-hero'), alpha: true});
+rendererHero.setSize(window.innerWidth, window.innerHeight);
+
+const starsGeometryHero = new THREE.BufferGeometry();
+const positionsHero = new Float32Array(1200 * 3);
+for (let i = 0; i < 1200; i++) {
+  positionsHero[i * 3] = (Math.random() - 0.5) * 2000;
+  positionsHero[i * 3 + 1] = (Math.random() - 0.5) * 2000;
+  positionsHero[i * 3 + 2] = -Math.random() * 2000;
+}
+starsGeometryHero.setAttribute('position', new THREE.BufferAttribute(positionsHero, 3));
+const starMaterialHero = new THREE.PointsMaterial({color: 0xf5f5dc, size: 2.5, transparent: true, opacity: 1});
+const starsHero = new THREE.Points(starsGeometryHero, starMaterialHero);
+sceneHero.add(starsHero);
+cameraHero.position.z = 5;
+
+function animateHero() {
+  requestAnimationFrame(animateHero);
+  starsHero.rotation.y += 0.0003;
+  starsHero.rotation.x += 0.0001;
+  cameraHero.position.x += (mouse3DX * 0.5 - cameraHero.position.x) * 0.05;
+  cameraHero.position.y += (mouse3DY * 0.5 - cameraHero.position.y) * 0.05;
+  cameraHero.lookAt(sceneHero.position);
+  rendererHero.render(sceneHero, cameraHero);
+}
+animateHero();
+
+// Three.js Compatible Section Starfield
+const sceneCompatible = new THREE.Scene();
+const cameraCompatible = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const rendererCompatible = new THREE.WebGLRenderer({canvas: document.getElementById('bg3d-compatible'), alpha: true});
+rendererCompatible.setSize(window.innerWidth, window.innerHeight);
+
+const starsGeometryCompatible = new THREE.BufferGeometry();
+const positionsCompatible = new Float32Array(900 * 3);
+for (let i = 0; i < 900; i++) {
+  positionsCompatible[i * 3] = (Math.random() - 0.5) * 2000;
+  positionsCompatible[i * 3 + 1] = (Math.random() - 0.5) * 2000;
+  positionsCompatible[i * 3 + 2] = -Math.random() * 2000;
+}
+starsGeometryCompatible.setAttribute('position', new THREE.BufferAttribute(positionsCompatible, 3));
+const starMaterialCompatible = new THREE.PointsMaterial({color: 0xf5f5dc, size: 2, transparent: true, opacity: 0.8});
+const starsCompatible = new THREE.Points(starsGeometryCompatible, starMaterialCompatible);
+sceneCompatible.add(starsCompatible);
+cameraCompatible.position.z = 5;
+
+function animateCompatible() {
+  requestAnimationFrame(animateCompatible);
+  starsCompatible.rotation.y += 0.0002;
+  starsCompatible.rotation.x += 0.00008;
+  cameraCompatible.position.x += (mouse3DX * 0.3 - cameraCompatible.position.x) * 0.03;
+  cameraCompatible.position.y += (mouse3DY * 0.3 - cameraCompatible.position.y) * 0.03;
+  cameraCompatible.lookAt(sceneCompatible.position);
+  rendererCompatible.render(sceneCompatible, cameraCompatible);
+}
+animateCompatible();
+
+// Three.js Enterprise Section Starfield
+const sceneEnterprise = new THREE.Scene();
+const cameraEnterprise = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const rendererEnterprise = new THREE.WebGLRenderer({canvas: document.getElementById('bg3d-enterprise'), alpha: true});
+rendererEnterprise.setSize(window.innerWidth, window.innerHeight);
+
+const starsGeometryEnterprise = new THREE.BufferGeometry();
+const positionsEnterprise = new Float32Array(800 * 3);
+for (let i = 0; i < 800; i++) {
+  positionsEnterprise[i * 3] = (Math.random() - 0.5) * 2000;
+  positionsEnterprise[i * 3 + 1] = (Math.random() - 0.5) * 2000;
+  positionsEnterprise[i * 3 + 2] = -Math.random() * 2000;
+}
+starsGeometryEnterprise.setAttribute('position', new THREE.BufferAttribute(positionsEnterprise, 3));
+const starMaterialEnterprise = new THREE.PointsMaterial({color: 0xf5f5dc, size: 1.8, transparent: true, opacity: 0.7});
+const starsEnterprise = new THREE.Points(starsGeometryEnterprise, starMaterialEnterprise);
+sceneEnterprise.add(starsEnterprise);
+cameraEnterprise.position.z = 5;
+
+function animateEnterprise() {
+  requestAnimationFrame(animateEnterprise);
+  starsEnterprise.rotation.y += 0.00018;
+  starsEnterprise.rotation.x += 0.00006;
+  cameraEnterprise.position.x += (mouse3DX * 0.25 - cameraEnterprise.position.x) * 0.025;
+  cameraEnterprise.position.y += (mouse3DY * 0.25 - cameraEnterprise.position.y) * 0.025;
+  cameraEnterprise.lookAt(sceneEnterprise.position);
+  rendererEnterprise.render(sceneEnterprise, cameraEnterprise);
+}
+animateEnterprise();
+
+// Three.js Countdown Section Starfield
+const sceneCountdown = new THREE.Scene();
+const cameraCountdown = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const rendererCountdown = new THREE.WebGLRenderer({canvas: document.getElementById('bg3d-countdown'), alpha: true});
+rendererCountdown.setSize(window.innerWidth, window.innerHeight);
+
+const starsGeometryCountdown = new THREE.BufferGeometry();
+const positionsCountdown = new Float32Array(1000 * 3);
+for (let i = 0; i < 1000; i++) {
+  positionsCountdown[i * 3] = (Math.random() - 0.5) * 2000;
+  positionsCountdown[i * 3 + 1] = (Math.random() - 0.5) * 2000;
+  positionsCountdown[i * 3 + 2] = -Math.random() * 2000;
+}
+starsGeometryCountdown.setAttribute('position', new THREE.BufferAttribute(positionsCountdown, 3));
+const starMaterialCountdown = new THREE.PointsMaterial({color: 0xf5f5dc, size: 2.2, transparent: true, opacity: 0.9});
+const starsCountdown = new THREE.Points(starsGeometryCountdown, starMaterialCountdown);
+sceneCountdown.add(starsCountdown);
+cameraCountdown.position.z = 5;
+
+function animateCountdown() {
+  requestAnimationFrame(animateCountdown);
+  starsCountdown.rotation.y += 0.00025;
+  starsCountdown.rotation.x += 0.0001;
+  cameraCountdown.position.x += (mouse3DX * 0.4 - cameraCountdown.position.x) * 0.04;
+  cameraCountdown.position.y += (mouse3DY * 0.4 - cameraCountdown.position.y) * 0.04;
+  cameraCountdown.lookAt(sceneCountdown.position);
+  rendererCountdown.render(sceneCountdown, cameraCountdown);
+}
+animateCountdown();
+
+// Resize Handler
+window.addEventListener('resize', () => {
+  cameraHero.aspect = window.innerWidth / window.innerHeight;
+  cameraHero.updateProjectionMatrix();
+  rendererHero.setSize(window.innerWidth, window.innerHeight);
+  
+  cameraCompatible.aspect = window.innerWidth / window.innerHeight;
+  cameraCompatible.updateProjectionMatrix();
+  rendererCompatible.setSize(window.innerWidth, window.innerHeight);
+  
+  cameraEnterprise.aspect = window.innerWidth / window.innerHeight;
+  cameraEnterprise.updateProjectionMatrix();
+  rendererEnterprise.setSize(window.innerWidth, window.innerHeight);
+  
+  cameraCountdown.aspect = window.innerWidth / window.innerHeight;
+  cameraCountdown.updateProjectionMatrix();
+  rendererCountdown.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Countdown Timer - 30 days
+let target = new Date();
+target.setDate(target.getDate() + 30);
+let previousValues = {days: -1, hours: -1, minutes: -1, seconds: -1};
+
+function updateCountdown() {
+  let now = Date.now();
+  let diff = target - now;
+  
+  if (diff <= 0) {
+    document.getElementById('countdown').innerHTML = '<div class="count-segment"><span class="count-number">Launch Time!</span></div>';
+    return;
+  }
+  
+  let days = Math.floor(diff / 86400000);
+  let hours = Math.floor(diff / 3600000) % 24;
+  let minutes = Math.floor(diff / 60000) % 60;
+  let seconds = Math.floor(diff / 1000) % 60;
+  
+  let daysChanged = previousValues.days !== days;
+  let hoursChanged = previousValues.hours !== hours;
+  let minutesChanged = previousValues.minutes !== minutes;
+  let secondsChanged = previousValues.seconds !== seconds;
+  
+  document.getElementById('countdown').innerHTML = `
+    <div class="count-segment">
+      <span class="count-number ${daysChanged ? 'flip' : ''}">${days}</span>
+      <span class="count-label">Days</span>
+    </div>
+    <span class="count-separator">:</span>
+    <div class="count-segment">
+      <span class="count-number ${hoursChanged ? 'flip' : ''}">${hours.toString().padStart(2, '0')}</span>
+      <span class="count-label">Hours</span>
+    </div>
+    <span class="count-separator">:</span>
+    <div class="count-segment">
+      <span class="count-number ${minutesChanged ? 'flip' : ''}">${minutes.toString().padStart(2, '0')}</span>
+      <span class="count-label">Minutes</span>
+    </div>
+    <span class="count-separator">:</span>
+    <div class="count-segment">
+      <span class="count-number ${secondsChanged ? 'flip' : ''}">${seconds.toString().padStart(2, '0')}</span>
+      <span class="count-label">Seconds</span>
+    </div>
+  `;
+  
+  previousValues = {days, hours, minutes, seconds};
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Scroll Reveal Animations
+function revealOnScroll() {
+  const elements = document.querySelectorAll('.section-intro, .partner-card, .closing-line, .enterprise-header, .benefits-grid, .enterprise-note, .countdown-intro, #countdown-wrapper');
+  const windowHeight = window.innerHeight;
+  
+  elements.forEach((el, index) => {
+    const elementTop = el.getBoundingClientRect().top;
+    if (elementTop < windowHeight - 100) {
+      setTimeout(() => {
+        el.classList.add('reveal-active');
+      }, index * 80);
+    }
+  });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+revealOnScroll();
+
+// 3D Tilt Effect for Partner Cards - From RSI ONE
+document.querySelectorAll('.partner-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    if (window.innerWidth > 768) {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = (y - centerY) / 150;
+      const rotateY = (centerX - x) / 150;
+      card.style.transform = `perspective(1000px) rotateY(${rotateY}deg) rotateX(${rotateX}deg) translateY(-15px)`;
+    }
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// 3D Tilt Effect for Benefit Items - From RSI ONE
+document.querySelectorAll('.benefit-item').forEach(item => {
+  item.addEventListener('mousemove', (e) => {
+    if (window.innerWidth > 768) {
+      const rect = item.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = (y - centerY) / 120;
+      const rotateY = (centerX - x) / 120;
+      item.style.transform = `perspective(1000px) rotateY(${rotateY}deg) rotateX(${rotateX}deg) translateY(-5px)`;
+    }
+  });
+  item.addEventListener('mouseleave', () => {
+    item.style.transform = '';
+  });
+});
+</script>
+</body>
+</html>

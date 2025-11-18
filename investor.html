@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSI International - Investors</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter Tight', sans-serif;
+            background: linear-gradient(180deg, #ffffff 0%, #fafafa 50%, #f5f5f5 100%);
+            color: #000000;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 1.5s ease;
+        }
+
+        #loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-text {
+            font-size: 3rem;
+            color: white;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        #cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.9), transparent);
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.15s ease;
+        }
+
+        #cursor.hover {
+            transform: scale(2.5);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="3.5" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.03"/></svg>');
+            pointer-events: none;
+            z-index: 1;
+            mix-blend-mode: overlay;
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            opacity: 0;
+            animation: heroFadeIn 2s ease 0.5s forwards;
+        }
+
+        @keyframes heroFadeIn {
+            to { opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 8rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #000000 0%, #2a2a2a 50%, #000000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            margin-bottom: 40px;
+            opacity: 0.85;
+            text-transform: uppercase;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 60px;
+            font-size: 0.9rem;
+            opacity: 0.4;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtext {
+            font-size: 1.4rem;
+            line-height: 1.9;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        /* Ongoing Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 80px;
+            margin-top: 100px;
+            perspective: 2000px;
+        }
+
+        .project-card {
+            background: #000000;
+            padding: 60px;
+            border-radius: 40px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 40px;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--card-glow) 0%, transparent 50%, var(--card-glow) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--card-glow) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-30px) scale(1.02);
+            box-shadow: 0 50px 120px rgba(0,0,0,0.25), 0 0 80px var(--card-glow);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card:hover::after {
+            opacity: 0.15;
+        }
+
+        .rsi-one { --card-glow: #FF69B4; }
+        .rsi-studio { --card-glow: #FFD7B4; }
+
+        .project-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-status {
+            display: inline-block;
+            padding: 8px 18px;
+            background: rgba(255,215,180,0.15);
+            color: #FFD7B4;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 40px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-label {
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FF69B4, #FFD7B4);
+            border-radius: 10px;
+            width: 0%;
+            animation: fillProgress 2s ease-out forwards;
+        }
+
+        @keyframes fillProgress {
+            to { width: var(--progress); }
+        }
+
+        .features-list {
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-item {
+            color: rgba(255,255,255,0.65);
+            font-size: 1.1rem;
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feature-item::before {
+            content: '✓';
+            color: #FFD7B4;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        /* Future Lineup Section */
+        .timeline-vertical {
+            position: relative;
+            margin-top: 100px;
+        }
+
+        .timeline-vertical::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, rgba(255,215,180,0.3), rgba(255,105,180,0.3));
+            transform: translateX(-1px);
+        }
+
+        .future-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            margin-bottom: 150px;
+            align-items: center;
+            position: relative;
+        }
+
+        .future-item {
+            display: flex;
+            gap: 100px;
+            margin-bottom: 150px;
+            align-items: center;
+            position: relative;
+        }
+
+        .future-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .future-year {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #FF69B4;
+            position: relative;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .future-year::after {
+            content: '';
+            position: absolute;
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #FF69B4, #FFD7B4);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255,105,180,0.5);
+        }
+
+        .future-item:nth-child(even) .future-year::after {
+            right: auto;
+            left: -60px;
+        }
+
+        .future-content {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        .future-content h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        .future-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: rgba(0,0,0,0.7);
+        }
+
+        /* Investment Cards */
+        .investment-wrapper {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            margin-top: 100px;
+            perspective: 2000px;
+        }
+
+        .investment-card {
+            background: #000000;
+            padding: 60px 50px;
+            border-radius: 40px;
+            text-align: center;
+            position: relative;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+            overflow: hidden;
+            opacity: 0;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+        }
+
+        .investment-card::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 40px;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--inv-color), transparent, var(--inv-color));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.5;
+            transition: opacity 0.8s ease;
+        }
+
+        .investment-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--inv-color), transparent);
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .investment-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.3), 0 0 60px var(--inv-color);
+        }
+
+        .investment-card:hover::before {
+            opacity: 1;
+        }
+
+        .investment-card:hover::after {
+            opacity: 0.2;
+        }
+
+        .inv-rsi-one { --inv-color: rgba(255,105,180,0.7); }
+        .inv-studio { --inv-color: rgba(255,215,180,0.7); }
+        .inv-labs { --inv-color: rgba(135,206,250,0.7); }
+
+        .investment-card h3 {
+            font-family: 'Outfit', sans-serif;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+
+        .investment-card p {
+            color: rgba(255,255,255,0.75);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #FF69B4, #FFD7B4);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: none;
+            cursor: pointer;
+            margin-top: 30px;
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(255,105,180,0.3);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #0a0a0a);
+            color: white;
+            padding: 100px 0 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 80px;
+            margin-bottom: 80px;
+        }
+
+        .footer-column h4 {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: #FFD7B4;
+            font-weight: 700;
+        }
+
+        .footer-column p, .footer-column a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            font-size: 1.05rem;
+        }
+
+        .footer-column a:hover {
+            color: #FFD7B4;
+            transform: translateX(5px);
+        }
+
+        .subfooter {
+            text-align: center;
+            padding-top: 50px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.4);
+            font-size: 1rem;
+        }
+
+        .floating-nav {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 32px;
+            z-index: 99999;
+            display: flex;
+            gap: 12px;
+            padding: 12px 16px;
+            background: rgba(0,0,0,0.75);
+            border-radius: 50px;
+            backdrop-filter: blur(20px) saturate(1.2);
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 16px 50px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05) inset, 0 2px 40px rgba(255,215,180,0.1);
+            animation: navFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes navFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-4px); }
+        }
+
+        .floating-nav .nav-item {
+            background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+            color: rgba(255,255,255,0.9);
+            border: none;
+            padding: 14px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.3s cubic-bezier(.2,.9,.26,1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .floating-nav .nav-item:hover {
+            transform: translateY(-4px) scale(1.03);
+            color: #fff;
+            background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+            box-shadow: 0 10px 35px rgba(0,0,0,0.5), 0 0 25px rgba(255,215,180,0.15);
+        }
+
+        @media (max-width: 1200px) {
+            h1 { font-size: 6rem; }
+            h2 { font-size: 4rem; }
+            .projects-grid, .investment-wrapper { grid-template-columns: 1fr; }
+            .timeline-vertical::before { display: none; }
+            .future-item { flex-direction: column !important; gap: 40px; }
+            .future-year::after { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 4rem; }
+            h2 { font-size: 3rem; }
+            .container { padding: 0 20px; }
+            .section { padding: 80px 0; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="loader">
+        <div class="loader-text">RSI</div>
+    </div>
+
+    <div id="cursor"></div>
+
+    <section id="hero">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-content">
+            <h1>Investor Portal</h1>
+            <p class="subtitle">Build the Legacy</p>
+            <p style="font-size: 1.3rem; opacity: 0.7; margin-top: 30px;">Join visionary entrepreneurs shaping the next decade of technology</p>
+        </div>
+        <div class="scroll-hint">Scroll to Explore</div>
+    </section>
+
+    <section class="section">
+        <div class="container section-content">
+            <h2 style="text-align: center; margin-bottom: 60px;">Ongoing Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card rsi-one">
+                    <div class="project-status">MVP In Progress</div>
+                    <h3>RSI ONE</h3>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Development Progress</span>
+                            <span>20%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="--progress: 20%;"></div>
+                        </div>
+                    </div>
+                    <div class="features-list">
+                        <div class="feature-item">Yacht & Plane Maintenance Records</div>
+                        <div class="feature-item">Expense on Maintenance Tracking</div>
+                        <div class="feature-item">Digital Dashboard</div>
+                        <div class="feature-item">AI Database & Analysis</div>
+                        <div class="feature-item">Predictive Maintenance Alerts</div>
+                    </div>
+                    <button class="cta-button">Learn More</button>
+                </div>
+
+                <div class="project-card rsi-studio">
+                    <div class="project-status">Active</div>
+                    <h3>RSI Studio</h3>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Client Engagement</span>
+                            <span>45%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="--progress: 45%;"></div>
+                        </div>
+                    </div>
+                    <div class="features-list">
+                        <div class="feature-item">Brand-Level Web Design</div>
+                        <div class="feature-item">Custom Software Development</div>
+                        <div class="feature-item">Elite International Partnerships</div>
+                        <div class="feature-item">White-Label Creative Services</div>
+                        <div class="feature-item">Exclusive Regional Partnerships</div>
+                    </div>
+                    <button class="cta-button">Explore Studio</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%); min-height: auto; padding: 150px 0;">
+        <div class="container section-content">
+            <h2 style="text-align: center; margin-bottom: 80px;">Future Lineup</h2>
+            <div class="timeline-vertical">
+                <div class="future-item">
+                    <div class="future-year">2028</div>
+                    <div class="future-content">
+                        <h4>RSI Labs</h4>
+                        <p>Revolutionary AI transforming medicine. Our vision: AI systems that augment and elevate medical professionals, creating precision diagnosis and treatment planning at scale.</p>
+                    </div>
+                </div>
+
+                <div class="future-item">
+                    <div class="future-year">2029</div>
+                    <div class="future-content">
+                        <h4>RSI World</h4>
+                        <p>Converting airport noise into sustainable electric energy. Pioneering acoustic energy harvesting at scale, turning aviation's loudest challenge into clean power generation.</p>
+                    </div>
+                </div>
+
+                <div class="future-item">
+                    <div class="future-year">2030</div>
+                    <div class="future-content">
+                        <h4>All.AI</h4>
+                        <p>Pakistan's first all-digital products marketplace. A revolutionary platform to transform business completely – connecting creators with enterprises across borders instantly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: linear-gradient(180deg, #ffffff 0%, #fff8f0 100%); min-height: auto;">
+        <div class="container section-content">
+            <h2 style="text-align: center; margin-bottom: 100px;">Investment Opportunities</h2>
+            
+            <!-- Primary Investment Pitch -->
+            <div style="background: #000000; padding: 80px 70px; border-radius: 50px; box-shadow: 0 30px 100px rgba(0,0,0,0.2); margin-bottom: 120px; position: relative; overflow: hidden;">
+                <div style="position: absolute; inset: -3px; border-radius: 50px; padding: 3px; background: linear-gradient(135deg, #FF69B4 0%, transparent 50%, #FF69B4 100%); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0.3; z-index: 0;"></div>
+                
+                <div style="position: relative; z-index: 1;">
+                    <h3 style="font-family: 'Outfit', sans-serif; font-size: 4rem; color: #ffffff; margin-bottom: 40px; font-weight: 800;">RSI ONE</h3>
+                    
+                    <p style="font-size: 1.3rem; line-height: 2; color: rgba(255,255,255,0.85); margin-bottom: 50px;">
+                        A flagship SaaS revolutionizing record keeping and financial management for the ultra-high-net-worth aviation and yacht industry. Our vision: automate the entire lifecycle of maintenance tracking, compliance documentation, and expense management for asset owners who demand precision and reliability.
+                    </p>
+
+                    <p style="font-size: 1.2rem; color: rgba(255,255,255,0.75); margin-bottom: 50px; font-style: italic;">
+                        "An untapped market with no dominant player. The opportunity to become the category leader is now."
+                    </p>
+
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-bottom: 50px;">
+                        <div style="background: rgba(255,215,180,0.1); padding: 30px; border-radius: 25px; border-left: 4px solid #FFD7B4;">
+                            <div style="color: #FFD7B4; font-weight: 700; font-size: 1.1rem; margin-bottom: 12px;">Expected Launch</div>
+                            <div style="color: rgba(255,255,255,0.85); font-size: 1.4rem; font-weight: 600;">Late 2026</div>
+                        </div>
+                        <div style="background: rgba(255,105,180,0.1); padding: 30px; border-radius: 25px; border-left: 4px solid #FF69B4;">
+                            <div style="color: #FF69B4; font-weight: 700; font-size: 1.1rem; margin-bottom: 12px;">Market Potential</div>
+                            <div style="color: rgba(255,255,255,0.85); font-size: 1.4rem; font-weight: 600;">Highly Visible</div>
+                        </div>
+                        <div style="background: rgba(255,215,180,0.1); padding: 30px; border-radius: 25px; border-left: 4px solid #FFD7B4;">
+                            <div style="color: #FFD7B4; font-weight: 700; font-size: 1.1rem; margin-bottom: 12px;">Risk Profile</div>
+                            <div style="color: rgba(255,255,255,0.85); font-size: 1.4rem; font-weight: 600;">Moderate</div>
+                        </div>
+                        <div style="background: rgba(255,105,180,0.1); padding: 30px; border-radius: 25px; border-left: 4px solid #FF69B4;">
+                            <div style="color: #FF69B4; font-weight: 700; font-size: 1.1rem; margin-bottom: 12px;">Current Shareholders</div>
+                            <div style="color: rgba(255,255,255,0.85); font-size: 1.4rem; font-weight: 600;">2</div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-bottom: 50px;">
+                        <div style="background: rgba(255,255,255,0.03); padding: 30px; border-radius: 25px;">
+                            <div style="color: #FFD7B4; font-weight: 700; font-size: 1.1rem; margin-bottom: 15px;">Vision to Revolutionize</div>
+                            <div style="color: rgba(255,255,255,0.8); line-height: 1.8;">Transform an industry with zero modern solutions. Become the category leader in ultra-luxury asset management software globally.</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 30px; border-radius: 25px;">
+                            <div style="color: #FFD7B4; font-weight: 700; font-size: 1.1rem; margin-bottom: 15px;">Potential to Bloom</div>
+                            <div style="color: rgba(255,255,255,0.8); line-height: 1.8; font-weight: 600;">HIGH – A $500M+ TAM with zero competition and unlimited scalability potential.</div>
+                        </div>
+                    </div>
+
+                    <button class="cta-button" style="width: 100%; padding: 18px; font-size: 1.2rem;">Join This Investment</button>
+                </div>
+            </div>
+
+            <!-- Future Ventures -->
+            <h3 style="font-family: 'Outfit', sans-serif; font-size: 2.5rem; color: #000; text-align: center; margin-bottom: 60px; font-weight: 800;">Future Ventures Pipeline</h3>
+            <div class="investment-wrapper" style="grid-template-columns: 1fr; margin-top: 0;">
+                <div class="investment-card inv-labs">
+                    <h3>Coming 2028 - 2030</h3>
+                    <p style="margin-bottom: 30px;">Be part of three industry-defining ventures launching through 2030. From revolutionizing medicine to sustainable energy and digital commerce.</p>
+                    
+                    <div style="background: rgba(255,255,255,0.05); padding: 25px; border-radius: 20px; margin-bottom: 25px; position: relative; z-index: 1;">
+                        <div style="display: flex; flex-direction: column; gap: 15px; color: rgba(255,255,255,0.8); font-size: 0.95rem;">
+                            <div>
+                                <div style="color: #FFD7B4; font-weight: 700; margin-bottom: 5px;">2028 - RSI Labs</div>
+                                <div>AI revolutionizing medicine & healthcare</div>
+                            </div>
+                            <div>
+                                <div style="color: #FFD7B4; font-weight: 700; margin-bottom: 5px;">2029 - RSI World</div>
+                                <div>Converting airport noise to electric energy</div>
+                            </div>
+                            <div>
+                                <div style="color: #FFD7B4; font-weight: 700; margin-bottom: 5px;">2030 - All.AI</div>
+                                <div>Pakistan's first digital products marketplace</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="cta-button">Reserve Spot</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <p>📧 team@rsiinternational.net</p>
+                    <p>📞 +1 (437) 994-5030</p>
+                    <a href="https://linkedin.com" target="_blank">🔗 LinkedIn</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Locations</h4>
+                    <p>🇨🇦 Toronto, Ontario</p>
+                    <p>🇵🇰 Sargodha, Punjab</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Links</h4>
+                    <a href="/">Home</a>
+                    <a href="/investors">Investors</a>
+                    <a href="https://rsi-one.com">RSI ONE</a>
+                    <a href="#">Careers</a>
+                </div>
+            </div>
+            <div class="subfooter">
+                <p>© 2025 Rao Sons International</p>
+            </div>
+        </div>
+    </footer>
+
+    <nav class="floating-nav" id="floatingNav" aria-label="Main bottom nav">
+        <button class="nav-item" data-target="studio">RSI Studio</button>
+        <button class="nav-item" data-target="one">RSI ONE</button>
+        <button class="nav-item" data-target="talk">Talk with CEO</button>
+    </nav>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Cursor System
+        const cursorEl = document.getElementById('cursor');
+        const trailCanvas = document.createElement('canvas');
+        trailCanvas.style.position = 'fixed';
+        trailCanvas.style.top = '0';
+        trailCanvas.style.left = '0';
+        trailCanvas.style.pointerEvents = 'none';
+        trailCanvas.style.zIndex = '9998';
+        document.body.appendChild(trailCanvas);
+        const tCtx = trailCanvas.getContext('2d');
+
+        function resizeTrail() {
+            trailCanvas.width = window.innerWidth;
+            trailCanvas.height = window.innerHeight;
+        }
+        resizeTrail();
+        window.addEventListener('resize', resizeTrail);
+
+        const particles = [];
+        const maxP = 28;
+        let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+        let vx = 0, vy = 0;
+        let hoverScale = 1;
+
+        document.addEventListener('mousemove', (e) => {
+            mx = e.clientX;
+            my = e.clientY;
+            particles.push({
+                x: mx,
+                y: my,
+                vx: (Math.random() - 0.5) * 0.8,
+                vy: (Math.random() - 0.5) * 0.8,
+                life: 60 + Math.random() * 30,
+                size: 6 + Math.random() * 8,
+                hue: 200 + Math.random() * 60
+            });
+            if (particles.length > maxP) particles.splice(0, particles.length - maxP);
+        });
+
+        document.querySelectorAll('a, button, .project-card, .investment-card, .future-content').forEach(el => {
+            el.addEventListener('mouseenter', () => hoverScale = 2.6);
+            el.addEventListener('mouseleave', () => hoverScale = 1);
+        });
+
+        function drawTrail() {
+            requestAnimationFrame(drawTrail);
+            vx += (mx - vx) * 0.18;
+            vy += (my - vy) * 0.18;
+            cursorEl.style.transform = `translate(${vx - 10}px, ${vy - 10}px) scale(${hoverScale})`;
+            tCtx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+            const grad = tCtx.createRadialGradient(vx, vy, 0, vx, vy, 70 * hoverScale);
+            grad.addColorStop(0, 'rgba(255,215,180,0.18)');
+            grad.addColorStop(0.4, 'rgba(255,105,180,0.10)');
+            grad.addColorStop(1, 'rgba(135,206,250,0)');
+            tCtx.fillStyle = grad;
+            tCtx.beginPath();
+            tCtx.arc(vx, vy, 70 * hoverScale, 0, Math.PI * 2);
+            tCtx.fill();
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx + (vx - p.x) * 0.02;
+                p.y += p.vy + (vy - p.y) * 0.02;
+                p.life--;
+                const alpha = Math.max(0, p.life / 90);
+                tCtx.beginPath();
+                tCtx.fillStyle = `rgba(255,${200 - (p.hue%100)},${150 + (p.hue%100)},${0.35 * alpha})`;
+                tCtx.arc(p.x, p.y, p.size * (0.6 + (1 - alpha) * 0.6), 0, Math.PI * 2);
+                tCtx.fill();
+                if (p.life <= 0) particles.splice(i, 1);
+            }
+        }
+        drawTrail();
+
+        // Three.js Hero Scene
+        const heroScene = new THREE.Scene();
+        const heroCamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const heroRenderer = new THREE.WebGLRenderer({ 
+            canvas: document.getElementById('hero-canvas'), 
+            alpha: true,
+            antialias: true 
+        });
+        heroRenderer.setSize(window.innerWidth, window.innerHeight);
+        heroCamera.position.z = 8;
+
+        const orbGeometry = new THREE.SphereGeometry(2, 64, 64);
+        const orbMaterial = new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            metalness: 0.2,
+            roughness: 0.1,
+            transparent: true,
+            opacity: 0.5
+        });
+        const orb = new THREE.Mesh(orbGeometry, orbMaterial);
+        heroScene.add(orb);
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 1000;
+        const positions = new Float32Array(particlesCount * 3);
+        
+        for(let j = 0; j < particlesCount * 3; j++) {
+            positions[j] = (Math.random() - 0.5) * 50;
+        }
+        
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const particlesMaterial = new THREE.PointsMaterial({
+            color: 0xffd7b4,
+            size: 0.05,
+            transparent: true,
+            opacity: 0.6
+        });
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        heroScene.add(particlesMesh);
+
+        const heroLight = new THREE.PointLight(0xffd7b4, 2);
+        heroLight.position.set(5, 5, 5);
+        heroScene.add(heroLight);
+
+        const heroAmbient = new THREE.AmbientLight(0xffffff, 0.5);
+        heroScene.add(heroAmbient);
+
+        function animateHero() {
+            requestAnimationFrame(animateHero);
+            orb.rotation.x += 0.002;
+            orb.rotation.y += 0.003;
+            particlesMesh.rotation.y += 0.0005;
+            heroRenderer.render(heroScene, heroCamera);
+        }
+        animateHero();
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.to(heroCamera.position, {
+            z: 15,
+            scrollTrigger: {
+                trigger: '#hero',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 1
+            }
+        });
+
+        gsap.utils.toArray('.project-card').forEach((card, idx) => {
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                delay: idx * 0.2,
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        gsap.utils.toArray('.future-content').forEach((content, idx) => {
+            gsap.to(content, {
+                opacity: 1,
+                x: 0,
+                duration: 0.8,
+                scrollTrigger: {
+                    trigger: content,
+                    start: 'top 75%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        gsap.utils.toArray('.investment-card').forEach((card, idx) => {
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                delay: idx * 0.2,
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // Project cards mouse tilt
+        const projectCards = document.querySelectorAll('.project-card');
+        projectCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `translateY(-30px) scale(1.02) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // Investment cards mouse tilt
+        const invCards = document.querySelectorAll('.investment-card');
+        invCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `translateY(-20px) scale(1.05) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // Responsive resize
+        window.addEventListener('resize', () => {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            
+            heroCamera.aspect = width / height;
+            heroCamera.updateProjectionMatrix();
+            heroRenderer.setSize(width, height);
+        });
+
+        // Parallax effect
+        let scrollY = 0;
+        window.addEventListener('scroll', () => {
+            scrollY = window.scrollY;
+        });
+
+        function parallaxLoop() {
+            if (orb) {
+                orb.position.y = scrollY * 0.001;
+            }
+            if (particlesMesh) {
+                particlesMesh.rotation.x = scrollY * 0.0002;
+            }
+            requestAnimationFrame(parallaxLoop);
+        }
+        parallaxLoop();
+
+        // Floating nav
+        const floatingNav = document.getElementById('floatingNav');
+        floatingNav.addEventListener('click', (e) => {
+            const btn = e.target.closest('.nav-item');
+            if (!btn) return;
+            const t = btn.dataset.target;
+            if (t === 'studio') window.open('https://rsistudio.com', '_blank');
+            if (t === 'one') window.open('https://rsi-one.com', '_blank');
+            if (t === 'talk') window.location.href = 'https://tally.so/r/w764Qa';
+        });
+    </script> 

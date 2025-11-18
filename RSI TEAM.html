@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The People Behind RSI | Rao Sons International</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Norwester';
+  src: url('https://fonts.cdnfonts.com/s/14965/norwester.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tschichold';
+  src: url('https://fonts.cdnfonts.com/s/93805/BNExuberantATPTschichold.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --jet-black: #000000;
+  --graphite-black: #0b0b0b;
+  --olive-black: #0d0d0d;
+  --beige: #f5e6ca;
+  --champagne: #f8e3b2;
+  --off-white: #fefbf7;
+  --gold: #d4af37;
+  --coral: #FF6B6B;
+  --coral-pink: #FF8787;
+  --font-primary: 'Inter', sans-serif;
+  --font-secondary: 'DM Sans', sans-serif;
+  --font-hero: 'Tschichold', serif;
+  --font-nav: 'Norwester', sans-serif;
+}
+
+* {margin: 0; padding: 0; box-sizing: border-box;}
+body, html {
+  background: var(--jet-black); 
+  color: var(--off-white); 
+  font-family: var(--font-secondary); 
+  overflow-x: hidden; 
+  scroll-behavior: smooth;
+  cursor: none;
+}
+
+/* === RSI ONE Custom Cursor System === */
+#cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--beige);
+  pointer-events: none;
+  z-index: 10001;
+  transition: transform 0.15s ease, opacity 0.3s ease;
+  opacity: 0;
+  mix-blend-mode: difference;
+  top: 0;
+  left: 0;
+}
+
+#cursor-ring {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--coral-pink);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transition: transform 0.2s ease, width 0.3s ease, height 0.3s ease;
+  opacity: 0;
+  box-shadow: 0 0 20px rgba(255, 135, 135, 0.4);
+  top: 0;
+  left: 0;
+}
+
+body:hover #cursor,
+body:hover #cursor-ring {
+  opacity: 1;
+}
+
+/* Floating Orbs */
+.bg-orbs {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; overflow: hidden;
+}
+.orb {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,230,202,0.12), transparent);
+  animation: floatOrb linear infinite; opacity: 0;
+}
+@keyframes floatOrb {
+  0% {transform: translateY(100vh) scale(0); opacity: 0;}
+  10% {opacity: 0.5;}
+  90% {opacity: 0.5;}
+  100% {transform: translateY(-10vh) translateX(100px) scale(1); opacity: 0;}
+}
+
+/* Navigation */
+nav {
+  position: fixed; top: 30px; left: 50%; transform: translateX(-50%);
+  z-index: 1000; width: 92%; max-width: 1300px;
+  transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  animation: navFloat 4s ease-in-out infinite;
+}
+@keyframes navFloat {
+  0%, 100% {transform: translateX(-50%) translateY(0);}
+  50% {transform: translateX(-50%) translateY(-8px);}
+}
+.nav-content {
+  background: rgba(0,0,0,0.7); 
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(245,230,202,0.15);
+  border-radius: 35px;
+  padding: 1rem 2.5rem; 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+  transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+nav:hover .nav-content {
+  transform: scale(1.02);
+}
+.logo-text {
+  font-family: var(--font-hero); 
+  color: var(--beige);
+  font-size: 1.8rem; 
+  letter-spacing: 6px; 
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  padding-bottom: 5px;
+}
+.logo-text::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: translateX(-50%);
+  transition: width 0.4s ease;
+  box-shadow: 0 0 10px var(--gold);
+}
+.logo-text:hover::after {
+  width: 100%;
+}
+.nav-links {
+  list-style: none; 
+  display: flex; 
+  gap: 2.5rem; 
+  align-items: center;
+}
+.nav-links a {
+  color: var(--beige); 
+  text-decoration: none; 
+  font-weight: 600;
+  font-size: 0.95rem; 
+  font-family: var(--font-nav);
+  letter-spacing: 1px;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.nav-links a:hover {
+  color: var(--jet-black);
+  background: var(--beige);
+  transform: translateY(-2px);
+}
+.nav-button {
+  background: var(--champagne); 
+  color: var(--jet-black);
+  padding: 0.7rem 1.8rem; 
+  border-radius: 12px; 
+  text-decoration: none;
+  font-family: var(--font-nav); 
+  font-weight: 600; 
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(248,227,178,0.2);
+}
+.nav-button:hover {
+  background: var(--beige); 
+  box-shadow: 0 6px 25px rgba(245,230,202,0.5);
+  transform: scale(1.05);
+}
+.menu-icon {
+  display: none; 
+  color: var(--beige); 
+  font-size: 1.8rem; 
+  cursor: pointer;
+}
+
+/* Extended Menu */
+.extended-menu {
+  position: fixed; 
+  top: 50%;
+  right: -220px; 
+  width: 200px;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.75); 
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(245,230,202,0.15);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+  transition: right 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  display: flex; 
+  flex-direction: column; 
+  padding: 2rem 1rem;
+  z-index: 999;
+}
+.extended-menu.active {right: 20px;}
+.extended-menu a {
+  color: var(--beige); 
+  text-decoration: none; 
+  font-size: 0.9rem;
+  margin-bottom: 1.2rem; 
+  padding: 0.6rem 1rem; 
+  border-radius: 10px;
+  font-family: var(--font-nav);
+  letter-spacing: 1px;
+  opacity: 0;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.extended-menu.active a {
+  opacity: 1;
+  animation: fadeInMenuItemRight 0.5s forwards;
+}
+.extended-menu a:nth-child(1) {animation-delay: 0.05s;}
+.extended-menu a:nth-child(2) {animation-delay: 0.1s;}
+.extended-menu a:nth-child(3) {animation-delay: 0.15s;}
+.extended-menu a:nth-child(4) {animation-delay: 0.2s;}
+.extended-menu a:nth-child(5) {animation-delay: 0.25s;}
+@keyframes fadeInMenuItemRight {
+  from {opacity: 0; transform: translateX(20px);}
+  to {opacity: 1; transform: translateX(0);}
+}
+.extended-menu a:hover {
+  color: var(--jet-black); 
+  background: var(--beige);
+}
+.extended-menu a.active-page {
+  background: rgba(212,175,55,0.15);
+  border: 1px solid rgba(212,175,55,0.3);
+  color: var(--gold);
+  box-shadow: 0 0 20px rgba(255,215,0,0.4);
+}
+
+/* Hero Section */
+.hero-team {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#bg3d-hero {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  opacity: 0;
+  animation: heroFadeIn 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: 0.5s;
+}
+@keyframes heroFadeIn {
+  from {opacity: 0; transform: translateY(60px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+.hero-content h1 {
+  font-family: var(--font-primary);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  color: var(--beige);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.5rem;
+}
+.hero-content p {
+  font-family: var(--font-secondary);
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: var(--champagne);
+  letter-spacing: 0.03em;
+  font-weight: 400;
+}
+.scroll-indicator {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--beige);
+  font-size: 2rem;
+  animation: bounce 2s ease-in-out infinite;
+  z-index: 2;
+}
+@keyframes bounce {
+  0%, 100% {transform: translate(-50%, 0);}
+  50% {transform: translate(-50%, 15px);}
+}
+
+/* Founders Section */
+.founders-section {
+  position: relative;
+  padding: 10rem 5%;
+  background: var(--graphite-black);
+  overflow: hidden;
+}
+#bg3d-founders {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0.5;
+}
+.founders-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.section-title {
+  font-family: var(--font-primary);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--beige);
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 6rem;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.section-title.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.founders-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.founder-divider {
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--coral), var(--beige), transparent);
+  opacity: 0.4;
+}
+.founder-card {
+  background: linear-gradient(135deg, var(--jet-black), var(--graphite-black));
+  border: 2px solid #ffffff;
+  background-clip: padding-box;
+  border-radius: 25px;
+  padding: 3rem;
+  position: relative;
+  transition: all 0.4s ease-in-out;
+  opacity: 0;
+  transform: translateX(-60px);
+  box-shadow: inset 0 0 60px rgba(212, 175, 55, 0.15), 0 0 40px rgba(212, 175, 55, 0.1);
+}
+.founder-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 25px;
+  padding: 2px;
+  background: linear-gradient(90deg, var(--coral-pink) 0%, var(--coral-pink) 50%, var(--beige) 50%, var(--beige) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  box-shadow: 0 0 30px rgba(255,135,135,0.5), 0 0 25px rgba(245,230,202,0.4);
+}
+.founder-card:hover::before {
+  opacity: 1;
+}
+.founder-card.right {
+  transform: translateX(60px);
+}
+.founder-card.reveal-active {
+  opacity: 1;
+  transform: translateX(0);
+}
+.founder-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 0 40px rgba(255,107,107,0.3), 0 0 40px rgba(245,230,202,0.2);
+}
+.founder-image {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 2rem;
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(255,135,135,0.15), rgba(245,230,202,0.15));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  color: var(--beige);
+  border: 1px solid rgba(255,107,107,0.4);
+}
+.founder-name {
+  font-family: var(--font-primary);
+  font-size: 2rem;
+  color: var(--beige);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+.founder-title {
+  font-family: var(--font-secondary);
+  font-size: 1.1rem;
+  color: var(--coral-pink);
+  margin-bottom: 2rem;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+.founder-bio {
+  font-family: var(--font-secondary);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--beige);
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+/* Team Section */
+.team-section {
+  position: relative;
+  padding: 10rem 5%;
+  background: var(--jet-black);
+  overflow: hidden;
+}
+#bg3d-team {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0.4;
+}
+.team-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4rem;
+  margin-top: 4rem;
+}
+.team-member {
+  background: var(--graphite-black);
+  border: 2px solid var(--champagne);
+  border-radius: 20px;
+  padding: 2.5rem;
+  transition: all 0.4s ease-in-out;
+  opacity: 0;
+  transform: translateY(60px);
+  position: relative;
+}
+.team-member::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, var(--champagne), var(--off-white));
+  border-radius: 20px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.team-member:hover::before {
+  opacity: 0.3;
+}
+.team-member.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.team-member:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px rgba(248,227,178,0.5);
+}
+.team-member-image {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 1.5rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(245,230,202,0.1), rgba(248,227,178,0.15));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: var(--beige);
+  border: 1px solid rgba(245,230,202,0.3);
+}
+.founder-image img,
+.team-member-image img,
+.designer-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.team-member-name {
+  font-family: var(--font-primary);
+  font-size: 1.6rem;
+  color: var(--beige);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+.team-member-role {
+  font-family: var(--font-secondary);
+  font-size: 0.95rem;
+  color: var(--champagne);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+.team-member-bio {
+  font-family: var(--font-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--off-white);
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+/* Designers Section */
+.designers-section {
+  position: relative;
+  padding: 10rem 5%;
+  background: var(--graphite-black);
+  overflow: hidden;
+}
+#bg3d-designers {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0.5;
+}
+.designers-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.designers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  margin-top: 4rem;
+}
+.designer-card {
+  background: var(--graphite-black);
+  border: 2px solid var(--coral-pink);
+  border-radius: 20px;
+  padding: 2.5rem;
+  transition: all 0.4s ease-in-out;
+  opacity: 0;
+  transform: translateY(60px);
+  position: relative;
+}
+.designer-card:nth-child(2) {
+  border-color: var(--beige);
+}
+.designer-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, var(--coral-pink), var(--coral));
+  border-radius: 20px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.designer-card:nth-child(2)::before {
+  background: linear-gradient(135deg, var(--beige), var(--champagne));
+}
+.designer-card:hover::before {
+  opacity: 0.3;
+}
+.designer-card.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.designer-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px rgba(255,107,107,0.5);
+}
+.designer-card:nth-child(2):hover {
+  box-shadow: 0 0 30px rgba(245,230,202,0.5);
+}
+
+/* Job Openings Section */
+.jobs-section {
+  position: relative;
+  padding: 10rem 5%;
+  background: var(--jet-black);
+  overflow: hidden;
+}
+#bg3d-jobs {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0.4;
+}
+.jobs-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+.job-card {
+  background: linear-gradient(135deg, var(--jet-black), var(--graphite-black));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 20px;
+  padding: 2.5rem;
+  transition: all 0.4s ease-in-out;
+  opacity: 0;
+  transform: translateY(60px);
+  position: relative;
+}
+.job-card:nth-child(1) {
+  border-color: #ffffff;
+}
+.job-card:nth-child(2) {
+  border-color: var(--beige);
+}
+.job-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--coral-pink), var(--beige), var(--coral));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.job-card:nth-child(2)::before {
+  background: linear-gradient(135deg, var(--beige), var(--champagne), var(--beige));
+}
+.job-card:nth-child(1)::before {
+  background: linear-gradient(135deg, #ffffff, rgba(255,255,255,0.5), #ffffff);
+}
+.job-card:hover::before {
+  opacity: 1;
+}
+.job-card.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.job-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 35px rgba(255,107,107,0.4), 0 0 35px rgba(245,230,202,0.3);
+}
+.job-card:nth-child(2):hover {
+  box-shadow: 0 0 35px rgba(245,230,202,0.5);
+}
+.job-card:nth-child(1):hover {
+  box-shadow: 0 0 35px rgba(255,255,255,0.5);
+}
+.job-title {
+  font-family: var(--font-primary);
+  font-size: 1.6rem;
+  color: var(--beige);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.03em;
+}
+.job-description {
+  font-family: var(--font-secondary);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--off-white);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.03em;
+}
+.job-meta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+.job-meta-item {
+  background: rgba(255,107,107,0.15);
+  color: var(--coral-pink);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-family: var(--font-secondary);
+  letter-spacing: 0.03em;
+  border: 1px solid rgba(255,107,107,0.3);
+}
+.jobs-cta-wrapper {
+  text-align: center;
+}
+.work-cta {
+  background: #000000;
+  color: var(--coral-pink);
+  padding: 1.2rem 2.8rem;
+  border: 2px solid var(--coral-pink);
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  font-family: var(--font-nav);
+  cursor: pointer;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 4px 20px rgba(255,107,107,0.2);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+.work-cta:hover {
+  box-shadow: 0 8px 40px rgba(255,107,107,0.5);
+  transform: scale(1.05);
+  background: var(--coral-pink);
+  color: white;
+}
+.work-cta span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Footer */
+.footer {
+  background: #000;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  color: var(--champagne);
+  font-family: var(--font-secondary);
+  letter-spacing: 1px;
+  font-size: 0.95rem;
+  border-top: 1px solid rgba(245,230,202,0.1);
+}
+.footer-company {
+  font-family: var(--font-nav);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+  color: var(--beige);
+}
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-items: center;
+}
+.footer-contact a {
+  color: var(--champagne);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.footer-contact a:hover {
+  color: var(--beige);
+  text-shadow: 0 0 10px rgba(212,175,55,0.6);
+}
+
+/* Responsive */
+@media(max-width: 1024px) {
+  .founders-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .founder-divider {
+    display: none;
+  }
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+  .designers-grid {
+    grid-template-columns: 1fr;
+  }
+  .jobs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 768px) {
+  .nav-links {display: none;}
+  .nav-button {display: none;}
+  .menu-icon {display: block;}
+  .extended-menu {width: 85%; right: -90%;}
+  .extended-menu.active {right: 7.5%;}
+  .founder-card {
+    transform: translateY(60px);
+  }
+  .founder-card.right {
+    transform: translateY(60px);
+  }
+  .founder-card.reveal-active {
+    transform: translateY(0);
+  }
+  .work-cta {
+    width: 100%;
+    max-width: 320px;
+  }
+  .designers-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<div class="bg-orbs" id="bgOrbs"></div>
+
+<nav>
+  <div class="nav-content">
+    <div class="logo-text" onclick="window.location.href='index.html'">RSI</div>
+    <ul class="nav-links">
+      <li><a href="http://one.rsinternational.net/">Home</a></li>
+      <li><a href="http://one.rsinternational.net/#services">Services</a></li>
+      <li><a href="http://one.rsinternational.net/#about">Vision</a></li>
+      <li><a onclick="toggleMenu()">Menu</a></li>
+    </ul>
+    <a href="https://tally.so/r/w764Qa" target="_blank" class="nav-button">Book a Meeting</a>
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+  </div>
+</nav>
+
+<div class="extended-menu" id="menu">
+  <a href="http://team.rsinternational.net/" class="active-page">Team</a>
+  <a href="http://partners.rsinternational.net/">Partners</a>
+  <a href="http://client.rsinternational.net/">Clients</a>
+  <a href="http://studio.rsinternational.net/">RSI Studios</a>
+  <a href="https://calendly.com/inquireareez/45" target="_blank">Talk to CEO</a>
+</div>
+
+<section class="hero-team">
+  <canvas id="bg3d-hero"></canvas>
+  <div class="hero-content">
+    <h1>The People Behind RSI</h1>
+    <p>God has sent us visions, we have no choice but to obey his will.</p>
+  </div>
+  <div class="scroll-indicator">↓</div>
+</section>
+
+<section class="founders-section">
+  <canvas id="bg3d-founders"></canvas>
+  <div class="founders-content">
+    <h2 class="section-title">Founders</h2>
+    
+    <div class="founders-grid">
+      <div class="founder-card">
+        <div class="founder-image">
+          <img src="/images/AREEZ.png" alt="Co-Founder & CEO" />
+        </div>
+        <h3 class="founder-name">Aarez Rao</h3>
+        <p class="founder-title">Co-Founder & CEO</p>
+        <p class="founder-bio">A descendant of Rajput emperors, Aarez rebuilt himself from nothing after overcoming personal tragedy. At eighteen, he leads RSI with relentless vision merging heritage with innovation to serve the elite with technology worthy of their status.</p>
+      </div>
+      
+      <div class="founder-divider"></div>
+      
+      <div class="founder-card right">
+        <div class="founder-image">
+          <img src="images/daniel.png" alt="Co-Founder CFO" />
+        </div>
+        <h3 class="founder-name">Daniyal Qadafi</h3>
+        <p class="founder-title">Co-Founder & CFO</p>
+        <p class="founder-bio">A Canadian-Pakistani entrepreneur raised in enterprise, Daniyal brings strategic precision to RSI. With expertise in accounting and economics, he ensures operational excellence and fiscal discipline transform RSI's vision into measurable reality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team-section">
+  <canvas id="bg3d-team"></canvas>
+  <div class="team-content">
+    <h2 class="section-title">Engineering Division, RSI ONE</h2>
+    
+    <div class="team-grid">
+      <div class="team-member">
+        <div class="team-member-image">
+          <img src="images/shaik.png" alt="Software Engineer" />
+        </div>
+        <h3 class="team-member-name">Sharik</h3>
+        <p class="team-member-role">Senior Software Engineer</p>
+        <p class="team-member-bio">A master craftsman of code and architecture, Sharik brings exceptional technical depth and system reliability. His rare ability to merge engineering precision with aesthetic understanding makes him an invaluable force in building RSI's digital excellence.</p>
+      </div>
+      
+      <div class="team-member">
+        <div class="team-member-image">
+          <img src="images/maryam.png" alt="Software Intern" />
+        </div>
+        <h3 class="team-member-name">Maryam</h3>
+        <p class="team-member-role">Software Development Intern</p>
+        <p class="team-member-bio">Driven by curiosity and defined by dedication, Maryam works with creative logic and emerging technologies. She brings fresh perspective and unwavering commitment to RSI's engineering initiatives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="designers-section" id="rsi-studio">
+  <canvas id="bg3d-designers"></canvas>
+  <div class="designers-content">
+    <h2 class="section-title">Creative Division,  RSI Studio</h2>
+    
+    <div class="designers-grid">
+      <div class="designer-card">
+        <div class="team-member-image">
+          <img src="images/laiba.jpeg" alt="Web designer" />
+        </div>
+        <h3 class="team-member-name">Laiba</h3>
+        <p class="team-member-role">Web Designer</p>
+        <p class="team-member-bio">Crafting digital experiences with precision and creativity, Laiba brings visual storytelling to life through elegant design solutions.</p>
+      </div>
+      
+      <div class="designer-card">
+        <div class="team-member-image">
+          <img src="images/carson.jpeg" alt="Design intern" />
+        </div>
+        <h3 class="team-member-name">Carson</h3>
+        <p class="team-member-role">Design Intern</p>
+        <p class="team-member-bio">A visionary in silence from Homabay, Carson's sharp instincts and creative precision elevate RSI's aesthetic edge with quiet brilliance.</p>
+      </div>
+      
+      <div class="designer-card">
+        <div class="team-member-image">
+          <img src="images/mahesh.jpeg" alt="Web Design" />
+        </div>
+        <h3 class="team-member-name">Mahesh</h3>
+        <p class="team-member-role">Web Designer</p>
+        <p class="team-member-bio">Turning pixels into purpose, Mahesh crafts interactive 3D and luxury web experiences that define RSI Studio's visual DNA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="jobs-section">
+  <canvas id="bg3d-jobs"></canvas>
+  <div class="jobs-content">
+    <h2 class="section-title">Winter Internship Program</h2>
+    
+    <div class="jobs-grid">
+      <div class="job-card">
+        <h3 class="job-title">Business Development Intern</h3>
+        <p class="job-description">Work with RSI's leadership to identify high-value partnerships, manage client funnels, and strengthen outreach strategy. Ideal for persuasive communicators eager to understand luxury SaaS and high-end client acquisition.</p>
+        <div class="job-meta">
+          <span class="job-meta-item">Remote</span>
+          <span class="job-meta-item">Internship</span>
+          <span class="job-meta-item">3 Months</span>
+        </div>
+      </div>
+      
+      <div class="job-card">
+        <h3 class="job-title">AI Engineer Intern</h3>
+        <p class="job-description">Collaborate with RSI's AI pipeline, analyze maintenance data, train predictive models, and test analytics visualization. Perfect for aspiring data scientists passionate about building tech that serves billionaires.</p>
+        <div class="job-meta">
+          <span class="job-meta-item">Remote</span>
+          <span class="job-meta-item">Internship</span>
+          <span class="job-meta-item">4 Months</span>
+        </div>
+      </div>
+      
+      <div class="job-card">
+        <h3 class="job-title">Web Design Intern</h3>
+        <p class="job-description">Join RSI Studio to create stunning visual experiences. Work on luxury web interfaces, interactive elements, and brand aesthetics. Perfect for designers with an eye for elegance and innovation.</p>
+        <div class="job-meta">
+          <span class="job-meta-item">Remote</span>
+          <span class="job-meta-item">Internship</span>
+          <span class="job-meta-item">3–6 Months</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="jobs-cta-wrapper">
+      <a href="https://tally.so/r/w874gk" target="_blank" class="work-cta">
+        <span>Apply Now</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p class="footer-company">RS INTERNATIONAL</p>
+  <div class="footer-contact">
+    <p>Email: <a href="mailto:contact@raosons.com">contact@raosons.com</a></p>
+    <p>Phone: <a href="tel:+14379945030">+1 (437) 994-5030</a></p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Create floating orbs
+function createOrbs() {
+  const container = document.getElementById('bgOrbs');
+  for (let i = 0; i < 15; i++) {
+    const orb = document.createElement('div');
+    orb.className = 'orb';
+    orb.style.width = Math.random() * 250 + 100 + 'px';
+    orb.style.height = orb.style.width;
+    orb.style.left = Math.random() * 100 + '%';
+    orb.style.animationDuration = Math.random() * 30 + 20 + 's';
+    orb.style.animationDelay = Math.random() * 5 + 's';
+    container.appendChild(orb);
+  }
+}
+createOrbs();
+
+// Menu toggle
+function toggleMenu() {
+  document.getElementById('menu').classList.toggle('active');
+}
+
+document.querySelectorAll('.extended-menu a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('menu').classList.remove('active');
+  });
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.getElementById('menu').classList.remove('active');
+  }
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const targetId = link.getAttribute('href').substring(1);
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+  });
+});
+
+let mouseX = 0, mouseY = 0;
+document.addEventListener('mousemove', (e) => {
+  mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+  mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+});
+
+// === RSI ONE Cursor Animation System ===
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+
+let cursorMouseX = 0, cursorMouseY = 0;
+let cursorX = 0, cursorY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  cursorMouseX = e.clientX;
+  cursorMouseY = e.clientY;
+});
+
+function animateCursor() {
+  cursorX += (cursorMouseX - cursorX) * 0.2;
+  cursorY += (cursorMouseY - cursorY) * 0.2;
+  ringX += (cursorMouseX - ringX) * 0.1;
+  ringY += (cursorMouseY - ringY) * 0.1;
+  
+  cursor.style.transform = `translate(${cursorX - 10}px, ${cursorY - 10}px)`;
+  cursorRing.style.transform = `translate(${ringX - 20}px, ${ringY - 20}px)`;
+  
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Hover effect for interactive elements
+document.querySelectorAll('a, button, .nav-links a, .nav-button, .work-cta').forEach((el) => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '30px';
+    cursor.style.height = '30px';
+    cursorRing.style.width = '60px';
+    cursorRing.style.height = '60px';
+  });
+
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '20px';
+    cursor.style.height = '20px';
+    cursorRing.style.width = '40px';
+    cursorRing.style.height = '40px';
+  });
+});
+
+// Three.js Hero Starfield
+const sceneHero = new THREE.Scene();
+const cameraHero = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const rendererHero = new THREE.WebGLRenderer({canvas: document.getElementById('bg3d-hero'), alpha: true});
+rendererHero.setSize(window.innerWidth, window.innerHeight);
+
+const starsGeometryHero = new THREE.BufferGeometry();
+const positionsHero = new Float32Array(1200 * 3);
+for (let i = 0; i < 1200; i++) {
+  positionsHero[i * 3] = (Math.random() - 0.5) * 2000;
+  positionsHero[i * 3 + 1] = (Math.random() - 0.5) * 2000;
+  positionsHero[i * 3 + 2] = -Math.random() * 2000;
+}
+starsGeometryHero.setAttribute('position', new THREE.BufferAttribute(positionsHero, 3));
+const starMaterialHero = new THREE.PointsMaterial({color: 0xf5e6ca, size: 2.5, transparent: true, opacity: 1});
+const starsHero = new THREE.Points(starsGeometryHero, starMaterialHero);
+sceneHero.add(starsHero);
+cameraHero.position.z = 5;
+
+function animateHero() {
+  requestAnimationFrame(animateHero);
+  starsHero.rotation.y += 0.0003;
+  starsHero.rotation.x += 0.0001;
+  cameraHero.position.x += (mouseX * 0.5 - cameraHero.position.x) * 0.05;
+  cameraHero.position.y += (mouseY * 0.5 - cameraHero.position.y) * 0.05;
+  cameraHero.lookAt(sceneHero.position);
+  rendererHero.render(sceneHero, cameraHero);
+}
+animateHero();
+
+// Three.js Founders Starfield
+const sceneFounders = new THREE.Scene();
+const cameraFounders = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const rendererFounders = new THREE.WebGLRenderer({canvas: document.getElementById('bg3d-founders'), alpha: true});
+rendererFounders.setSize(window.innerWidth, window.innerHeight);
+
+const starsGeometryFounders = new THREE.BufferGeometry();
+const positionsFounders = new Float32Array(900 * 3);
+for (let i = 0; i < 900; i++) {
+  positionsFounders[i * 3] = (Math.random() - 0.5) * 2000;
+  positionsFounders[i * 3 + 1] = (Math.random() - 0.5) * 2000;
+  positionsFounders[i * 3 + 2] = -Math.random() * 2000;
+}
+starsGeometryFounders.setAttribute('position', new THREE.BufferAttribute(positionsFounders, 3));
+const starMaterialFounders = new THREE.PointsMaterial({color: 0xf5e6ca, size: 2, transparent: true, opacity: 0.8});
+const starsFounders = new THREE.Points(starsGeometryFounders, starMaterialFounders);
+sceneFounders.add(starsFounders);
+cameraFounders.position.z = 5;
+
+function animateFounders() {
+  requestAnimationFrame(animateFounders);
+  starsFounders.rotation.y += 0.0002;
+  starsFounders.rotation.x += 0.00008;
+  cameraFounders.position.x += (mouseX * 0.3 - cameraFounders.position.x) * 0.03;
+  cameraFounders.position.y += (mouseY * 0.3 - cameraFounders.position.y) * 0.03;
+  cameraFounders.lookAt(sceneFounders.position);
+  rendererFounders.render(sceneFounders, cameraFounders);
+}
+animateFounders();
+
+// Three.js Team Starfield
+const sceneTeam = new THREE.Scene();
+const cameraTeam = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const rendererTeam = new THREE.WebGLRenderer({canvas: document.getElementById('bg3d-team'), alpha: true});
+rendererTeam.setSize(window.innerWidth, window.innerHeight);
+
+const starsGeometryTeam = new THREE.BufferGeometry();
+const positionsTeam = new Float32Array(800 * 3);
+for (let i = 0; i < 800; i++) {
+  positionsTeam[i * 3] = (Math.random() - 0.5) * 2000;
+  positionsTeam[i * 3 + 1] = (Math.random() - 0.5) * 2000;
+  positionsTeam[i * 3 + 2] = -Math.random() * 2000;
+}
+starsGeometryTeam.setAttribute('position', new THREE.BufferAttribute(positionsTeam, 3));
+const starMaterialTeam = new THREE.PointsMaterial({color: 0xf5e6ca, size: 1.8, transparent: true, opacity: 0.7});
+const starsTeam = new THREE.Points(starsGeometryTeam, starMaterialTeam);
+sceneTeam.add(starsTeam);
+cameraTeam.position.z = 5;
+
+function animateTeam() {
+  requestAnimationFrame(animateTeam);
+  starsTeam.rotation.y += 0.00018;
+  starsTeam.rotation.x += 0.00006;
+  cameraTeam.position.x += (mouseX * 0.25 - cameraTeam.position.x) * 0.025;
+  cameraTeam.position.y += (mouseY * 0.25 - cameraTeam.position.y) * 0.025;
+  cameraTeam.lookAt(sceneTeam.position);
+  rendererTeam.render(sceneTeam, cameraTeam);
+}
+animateTeam();
+
+// Three.js Designers Starfield
+const sceneDesigners = new THREE.Scene();
+const cameraDesigners = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const rendererDesigners = new THREE.WebGLRenderer({canvas: document.getElementById('bg3d-designers'), alpha: true});
+rendererDesigners.setSize(window.innerWidth, window.innerHeight);
+
+const starsGeometryDesigners = new THREE.BufferGeometry();
+const positionsDesigners = new Float32Array(1000 * 3);
+for (let i = 0; i < 1000; i++) {
+  positionsDesigners[i * 3] = (Math.random() - 0.5) * 2000;
+  positionsDesigners[i * 3 + 1] = (Math.random() - 0.5) * 2000;
+  positionsDesigners[i * 3 + 2] = -Math.random() * 2000;
+}
+starsGeometryDesigners.setAttribute('position', new THREE.BufferAttribute(positionsDesigners, 3));
+const starMaterialDesigners = new THREE.PointsMaterial({color: 0xf5e6ca, size: 2.2, transparent: true, opacity: 0.9});
+const starsDesigners = new THREE.Points(starsGeometryDesigners, starMaterialDesigners);
+sceneDesigners.add(starsDesigners);
+cameraDesigners.position.z = 5;
+
+function animateDesigners() {
+  requestAnimationFrame(animateDesigners);
+  starsDesigners.rotation.y += 0.00025;
+  starsDesigners.rotation.x += 0.0001;
+  cameraDesigners.position.x += (mouseX * 0.4 - cameraDesigners.position.x) * 0.04;
+  cameraDesigners.position.y += (mouseY * 0.4 - cameraDesigners.position.y) * 0.04;
+  cameraDesigners.lookAt(sceneDesigners.position);
+  rendererDesigners.render(sceneDesigners, cameraDesigners);
+}
+animateDesigners();
+
+// Three.js Jobs Starfield
+const sceneJobs = new THREE.Scene();
+const cameraJobs = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const rendererJobs = new THREE.WebGLRenderer({canvas: document.getElementById('bg3d-jobs'), alpha: true});
+rendererJobs.setSize(window.innerWidth, window.innerHeight);
+
+const starsGeometryJobs = new THREE.BufferGeometry();
+const positionsJobs = new Float32Array(1000 * 3);
+for (let i = 0; i < 1000; i++) {
+  positionsJobs[i * 3] = (Math.random() - 0.5) * 2000;
+  positionsJobs[i * 3 + 1] = (Math.random() - 0.5) * 2000;
+  positionsJobs[i * 3 + 2] = -Math.random() * 2000;
+}
+starsGeometryJobs.setAttribute('position', new THREE.BufferAttribute(positionsJobs, 3));
+const starMaterialJobs = new THREE.PointsMaterial({color: 0xf5e6ca, size: 2, transparent: true, opacity: 0.8});
+const starsJobs = new THREE.Points(starsGeometryJobs, starMaterialJobs);
+sceneJobs.add(starsJobs);
+cameraJobs.position.z = 5;
+
+function animateJobs() {
+  requestAnimationFrame(animateJobs);
+  starsJobs.rotation.y += 0.0002;
+  starsJobs.rotation.x += 0.00008;
+  cameraJobs.position.x += (mouseX * 0.35 - cameraJobs.position.x) * 0.035;
+  cameraJobs.position.y += (mouseY * 0.35 - cameraJobs.position.y) * 0.035;
+  cameraJobs.lookAt(sceneJobs.position);
+  rendererJobs.render(sceneJobs, cameraJobs);
+}
+animateJobs();
+
+// Resize handler for all canvases
+window.addEventListener('resize', () => {
+  cameraHero.aspect = window.innerWidth / window.innerHeight;
+  cameraHero.updateProjectionMatrix();
+  rendererHero.setSize(window.innerWidth, window.innerHeight);
+  
+  cameraFounders.aspect = window.innerWidth / window.innerHeight;
+  cameraFounders.updateProjectionMatrix();
+  rendererFounders.setSize(window.innerWidth, window.innerHeight);
+  
+  cameraTeam.aspect = window.innerWidth / window.innerHeight;
+  cameraTeam.updateProjectionMatrix();
+  rendererTeam.setSize(window.innerWidth, window.innerHeight);
+  
+  cameraDesigners.aspect = window.innerWidth / window.innerHeight;
+  cameraDesigners.updateProjectionMatrix();
+  rendererDesigners.setSize(window.innerWidth, window.innerHeight);
+  
+  cameraJobs.aspect = window.innerWidth / window.innerHeight;
+  cameraJobs.updateProjectionMatrix();
+  rendererJobs.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Scroll reveal animations
+function revealOnScroll() {
+  const elements = document.querySelectorAll('.section-title, .founder-card, .team-member, .designer-card, .job-card');
+  const windowHeight = window.innerHeight;
+  
+  elements.forEach((el, index) => {
+    const elementTop = el.getBoundingClientRect().top;
+    if (elementTop < windowHeight - 100) {
+      setTimeout(() => {
+        el.classList.add('reveal-active');
+      }, index * 60);
+    }
+  });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+revealOnScroll();
+</script>
+</body>
+</html>
